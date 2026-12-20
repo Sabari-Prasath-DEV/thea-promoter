@@ -46,8 +46,8 @@ html[lang=ta] .seg button{font-family:var(--ui);letter-spacing:0}
 #plane{position:absolute;inset:0;z-index:0;transform-origin:50% 58%;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .45s}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #stage>*:not(#plane){z-index:2}#stage>#ctl,#stage>#zoom{z-index:5}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 72% 64% at 50% 52%,transparent 40%,#0E151288 80%,#0E1512e0 100%)}
-.grain{position:absolute;inset:-50%;pointer-events:none;background:url(grain.png);opacity:.07;mix-blend-mode:overlay}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 72% at 50% 52%,transparent 55%,#0E151255 85%,#0E1512aa 100%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;background:url(grain.png);opacity:.03;mix-blend-mode:overlay}
 .hero{position:absolute;left:var(--pad);bottom:clamp(96px,15vh,160px);max-width:680px;pointer-events:none}
 .hero h1{font:300 clamp(42px,6.6vw,96px)/1.02 var(--disp);letter-spacing:-.015em;margin-top:16px}
 html[lang=ta] .hero h1{font-size:clamp(32px,4.6vw,64px);line-height:1.25;letter-spacing:0}
@@ -196,7 +196,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 
 /* ---------- warm theme: map areas stay dark, rest is light ---------- */
 #stage,#tip,#mini,.town .ph,.photo{--ink950:#0E1512;--ink900:#141D19;--ink800:#1C2621;--line:#3A4740;--mist:#B9C2BB;--paper:#F5F0E5;--brass:#D4B074;--brass2:#E9D7AE;--av:#8FC2AE;color:var(--paper)}
-#map image,#mini image,.town .ph image{filter:saturate(1.5) brightness(1.04)}
 .btn{background:var(--green);color:#FFFCF5}
 #stage .btn:not(.ghost):not(.line){background:var(--brass);color:#0E1512}
 .hero h1,.hero .lede,.narr h2,.narr p{text-shadow:0 1px 14px #0E1512cc}
