@@ -73,6 +73,7 @@ html[lang=ta] .narr h2{font-size:23px;line-height:1.4}
 #sb{display:flex;height:6px;border:1px solid var(--paper)}#sb i{flex:1}#sb i:nth-child(odd){background:var(--paper)}
 #scale .lb{display:flex;justify-content:space-between;margin-top:6px;font:400 11px var(--mono)}
 #scale .ft{font:400 10.5px var(--mono);color:var(--mist);margin-top:2px}
+#coord a{pointer-events:auto;color:var(--paper);text-underline-offset:3px}#stage.filming #coord a{pointer-events:none}
 #coord{right:clamp(18px,4vw,48px);bottom:26px;text-align:right;font:400 11px/1.6 var(--mono);color:var(--mist)}
 #alt{right:clamp(18px,4vw,48px);top:50%;translate:0 -50%;text-align:right}
 #alt b{display:block;font:300 44px var(--disp);font-variant-numeric:tabular-nums}
@@ -83,7 +84,7 @@ html[lang=ta] .narr h2{font-size:23px;line-height:1.4}
 .legend{white-space:nowrap}.legend b{color:var(--paper);font-weight:600}
 .legend .av{background:#A8D5A8}.legend .bk{background:repeating-linear-gradient(45deg,#EBC67E 0 3px,#D9AF63 3px 5px)}.legend .sd{background:#A9A59A}
 .gGround{transition:opacity .6s}.plot{cursor:pointer}.plot .f{transition:filter .2s}@media (hover:hover){.plot:hover .f{filter:brightness(1.08) saturate(1.15)}}
-#zoom{position:absolute;right:clamp(18px,4vw,48px);bottom:70px;display:flex;flex-direction:column;border:1px solid var(--line);background:#0E1512d0;transition:opacity .4s}
+#zoom{position:absolute;right:clamp(18px,4vw,48px);bottom:96px;display:flex;flex-direction:column;border:1px solid var(--line);background:#0E1512d0;transition:opacity .4s}
 #zoom button{width:38px;height:38px;font:400 18px var(--mono);border-bottom:1px solid var(--line)}#zoom button:last-child{border:0;font-size:14px}
 #map.nonum .num,#map.nosz .sz{display:none}#map.nosz .nn{dominant-baseline:central}
 #tip{position:fixed;z-index:30;pointer-events:none;padding:8px 10px;background:#0E1512ee;border:1px solid var(--line);font:400 11.5px/1.5 var(--mono);white-space:nowrap;opacity:0;transition:opacity .15s}
@@ -197,6 +198,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
  #alt{top:96px;translate:none}#alt b{font-size:30px}
  #north{top:auto;bottom:122px;right:16px;width:44px;height:44px}
  #ctl{top:auto;bottom:16px;right:auto;left:16px;align-items:flex-start}
+ #townSeg{max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none}
  .legend{order:-1;padding:8px 10px;gap:12px}
  #zoom{bottom:176px;right:16px}
  #scale{bottom:auto;top:84px;left:16px}
@@ -247,7 +249,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
   <div class="inst" id="alt"><span class="cap" data-t="altL">Altitude</span><b id="altv"></b></div>
   <svg class="inst" id="north" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#07090C99" stroke="#ECE8DF" stroke-opacity=".5"/><path d="M28 7 L33 30 L28 27 L23 30Z" fill="#C8A46A"/><path d="M28 49 L33 30 L28 33 L23 30Z" fill="none" stroke="#ECE8DF" stroke-opacity=".6"/><text x="28" y="5.6" fill="#ECE8DF" font-size="7" font-family="JetBrains Mono" text-anchor="middle">N</text></svg>
   <div class="inst" id="scale"><div id="sb"><i></i><i></i><i></i><i></i></div><div class="lb"><span>0</span><span id="sbm"></span></div><div class="ft" id="sbf"></div></div>
-  <div class="inst" id="coord"><div id="cll"></div><div id="csno"></div></div>
+  <div class="inst" id="coord"><div id="cll"></div><div id="csno"></div><a id="cmap" target="_blank" rel="noopener"></a></div>
   <div id="ctl">
    <div class="seg" role="group" aria-label="Town" id="townSeg"></div>
    <div class="seg" role="group" aria-label="View"><button id="vPlan" aria-pressed="true" data-t="plan">Plan</button><button id="vModel" aria-pressed="false" data-t="model">Model</button><button id="vScale" aria-pressed="false" data-t="scale">Scale check</button></div>
@@ -323,23 +325,14 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 <aside id="panel" aria-live="polite"></aside>
 <div id="toast"></div>
 
+<script src="layouts/kolathupalayam.js"></script>
+<script src="layouts/bengaluru-north.js"></script>
+<!-- layouts: new files are added above this line -->
 <script>
 "use strict";
 /* ================= data ================= */
 const FT=.3048,PHONE="919159889998",SPLAY=3/FT;
-const TOWNS=[
- {id:"k",en:"Kolathupalayam",ta:"குளத்துப்பாளையம்",regEn:"Tiruppur district · Tamil Nadu",regTa:"திருப்பூர் மாவட்டம் · தமிழ்நாடு",stEn:"Tamil Nadu",stTa:"தமிழ்நாடு",
-  ll:[10.757556,77.571418],rot:-2.6,rate:600,rules:"tn",sno:"412/2B",seed:7,
-  imgs:[["kg15",-2070.03,-2426.01,3604.50,9],["kg17",-868.53,-623.76,1201.50,1600],["kg18",-200.31,-200.19,400.11,560]],
-  cfg:{W:330,H:264,vroads:[{x:0,w:30}],seq:[{t:"row",d:48,w:50},{t:"road",d:30},{t:"row",d:57,w:30},{t:"row",d:33,w:30},{t:"road",d:30},{t:"row",d:33,w:30},{t:"strip",parts:[[["osr",280],["pp",20]]]}]},
-  near:[["Kolathupalayam town","குளத்துப்பாளையம் ஊர்",10.7616,77.5842],["Dharapuram","தாராபுரம்",10.7381,77.5323],["Tiruppur","திருப்பூர்",11.1085,77.3411]],
-  real:[-55,-84]},
- {id:"b",en:"Bengaluru North",ta:"வடக்கு பெங்களூரு",regEn:"Near Devanahalli · Karnataka",regTa:"தேவனஹள்ளி அருகே · கர்நாடகா",stEn:"Karnataka",stTa:"கர்நாடகா",
-  ll:[13.288149,77.727993],rot:0,rate:2800,rules:"ka",sno:"112/2",seed:11,concept:true,
-  imgs:[["bg15",-2350.33,-2966.29,3570.75,9],["bg17",-862.52,-883.35,1190.25,1600],["bg19",-267.4,-288.23,446.34,900]],
-  cfg:{W:1000,H:871.2,vroads:[{x:480,w:40}],seq:[{t:"row",d:60,w:40},{t:"road",d:30},{t:"row",d:60,w:40},{t:"row",d:58,w:30},{t:"road",d:30},{t:"row",d:58,w:30},{t:"row",d:33,w:30},{t:"road",d:40},{t:"row",d:33,w:30},{t:"row",d:33,w:30},{t:"road",d:30},{t:"row",d:33,w:30},{t:"row",d:58,w:30},{t:"road",d:30},{t:"row",d:58,w:30},{t:"strip",parts:[[["park","rest"]],[["ca",192],["util",77],["park","rest"]]]}]},
-  near:[["Kempegowda Airport","கெம்பேகவுடா விமான நிலையம்",13.1989,77.7068],["Devanahalli","தேவனஹள்ளி",13.2470,77.7130],["Bengaluru city","பெங்களூரு நகரம்",12.9796,77.5906]],
-  real:[0,-200]}];
+const TOWNS=window.LAYOUTS; /* one file per layout in layouts/ */
 const SOON=[["Nilakottai","நிலக்கோட்டை",10.1652,77.8517],["Dindigul","திண்டுக்கல்",10.3624,77.9695],["Madurai","மதுரை",9.9252,78.1198],["Dharapuram","தாராபுரம்",10.7381,77.5323],["Coimbatore","கோயம்புத்தூர்",11.0168,76.9558]];
 const KIND={osr:["Open space (OSR)","திறந்தவெளி (OSR)","hatch"],park:["Park","பூங்கா","hatch"],pp:["Public purpose","பொது நோக்கம்","xhatch"],ca:["Civic amenity","குடிமை வசதி","xhatch"],util:["Utilities","பயன்பாடு","dots"],buf:["Green buffer","பசுமை இடைவெளி","hatch"]};
 
@@ -348,7 +341,7 @@ numsH:"The numbers that matter, before the brochure.",compH:"Checked against the
 stdC:"The Thea standard",stdH:"What we check before a layout goes live.",stdP:"Big decisions need evidence, not adjectives. Every listing is screened on twelve points; the documents behind them are shared after a verified call.",roomC:"For investors and developers",roomH:"Request the data room.",roomP:"Buying a block of plots or a whole layout? Get unblurred documents, the layout drawing in CAD and GeoJSON, and the full price sheet, under NDA.",fName:"Name",fOrg:"Organisation",fTicket:"Ticket size",fIntent:"Intent",fSend:"Request access on WhatsApp",
 visC:"Site visit",visH:"See it in person. We'll take you there.",visP:"Pick a day and a time. We confirm on WhatsApp from +91 91598 89998, usually within two hours.",fBy:"A product of Thea Capital. Verified plotted layouts across Tamil Nadu and Bengaluru.",fContact:"Contact",fLegend:"Approvals",fine:"Preview build. Layouts, survey numbers, prices and plot status shown here are samples for demonstration and are not offers. Compliance summaries are planning aids, not legal advice; final approval rests with the planning authority. Imagery © Esri, Maxar, Earthstar Geographics.",
 plot:"Plot",area:"Area",dims:"Dimensions",facing:"Facing",road:"Road",corner:"Corner",yes:"Yes",no:"No",N:"North",S:"South",perC:"per cent",ind:"Indicative. Final price confirmed on call.",dist:"Distance (straight line)",docs:"Approval plan, patta or khata, EC and survey sketch are shared after a verified call. Seller details stay private.",book:"Book a site visit for this plot",wa:"WhatsApp about this plot",call:"Call +91 91598 89998",
-roadL:"ft road",gateL:"Entrance",house:"1,000 sq ft house",car:"Car 4.5 m",real:"Real houses, same scale",acres:"acres",plotsN:"plots",concept:"Concept layout on a sample site",
+roadL:"ft road",gateL:"Entrance",mapL:"Open in Google Maps",E:"East",W:"West",house:"1,000 sq ft house",car:"Car 4.5 m",real:"Real houses, same scale",acres:"acres",plotsN:"plots",concept:"Concept layout on a sample site",
 nAv:"Plots available",nMin:"Smallest plot",nFrom:"Starting price",nRoad:"Widest road",cents:"cents",ft:"ft",
 rulesTn:"DTCP · TNCDBR 2019, Rule 47",rulesKa:"BDA RMP-2015 · Karnataka 2025 layout norms",compTn:"Checked against the Tamil Nadu Combined Development and Building Rules 2019. Final approval rests with DTCP.",compKa:"Checked against BDA and BMRDA layout norms. Final approval rests with the planning authority; DC conversion and K-RERA come first.",
 miniNote:"Hover a rule to see where it applies on the plan.",open:"Open layout",soon:"Onboarding",price:"From",perSq:"/ sq ft",drive:"From",
@@ -363,7 +356,7 @@ numsH:"பிரசுரத்துக்கு முன் தெரிய �
 stdC:"தியா தரம்",stdH:"லேஅவுட் தளத்தில் வருவதற்கு முன் நாங்கள் சரிபார்ப்பவை.",stdP:"பெரிய முடிவுகளுக்கு வார்த்தைகள் அல்ல, ஆதாரம் வேண்டும். ஒவ்வொரு லேஅவுட்டும் 12 அம்சங்களில் சரிபார்க்கப்படுகிறது; ஆவணங்கள் உறுதியான அழைப்புக்குப் பின் பகிரப்படும்.",roomC:"முதலீட்டாளர்கள், டெவலப்பர்களுக்கு",roomH:"Data room அணுகல் கேளுங்கள்.",roomP:"பல பிளாட்கள் அல்லது முழு லேஅவுட் வாங்குகிறீர்களா? NDA-வின் கீழ் மறைக்காத ஆவணங்கள், CAD / GeoJSON வரைபடம், முழு விலைப் பட்டியல்.",fName:"பெயர்",fOrg:"நிறுவனம்",fTicket:"முதலீட்டு அளவு",fIntent:"நோக்கம்",fSend:"WhatsApp-ல் அணுகல் கேளுங்கள்",
 visC:"சைட் விசிட்",visH:"நேரில் பாருங்கள். நாங்கள் அழைத்துச் செல்கிறோம்.",visP:"நாளும் நேரமும் தேர்ந்தெடுங்கள். +91 91598 89998 எண்ணிலிருந்து WhatsApp-ல் உறுதி செய்வோம், பொதுவாக இரண்டு மணி நேரத்துக்குள்.",fBy:"தியா கேபிட்டலின் தயாரிப்பு. தமிழ்நாடு, பெங்களூருவில் சரிபார்த்த லேஅவுட்கள்.",fContact:"தொடர்பு",fLegend:"அனுமதிகள்",fine:"முன்னோட்டப் பதிப்பு. இங்குள்ள லேஅவுட்கள், புல எண்கள், விலைகள், நிலை மாதிரிகள் மட்டுமே; விற்பனை அறிவிப்பு அல்ல. விதி சுருக்கங்கள் திட்டமிடல் உதவி மட்டும், சட்ட ஆலோசனை அல்ல; இறுதி அனுமதி திட்ட அதிகாரியிடம். படங்கள் © Esri, Maxar, Earthstar Geographics.",
 plot:"பிளாட்",area:"பரப்பு",dims:"அளவுகள்",facing:"திசை",road:"ரோடு",corner:"மூலை",yes:"ஆம்",no:"இல்லை",N:"வடக்கு",S:"தெற்கு",perC:"ஒரு சென்ட்",ind:"தோராய விலை. இறுதி விலை அழைப்பில் உறுதி செய்யப்படும்.",dist:"தூரம் (நேர்கோடு)",docs:"அனுமதி வரைபடம், பட்டா / கட்டா, EC, சர்வே வரைபடம் — உறுதியான அழைப்புக்குப் பின் பகிரப்படும். விற்பவர் விவரம் ரகசியம்.",book:"இந்த பிளாட்டுக்கு சைட் விசிட் புக் செய்ய",wa:"இந்த பிளாட் பற்றி WhatsApp",call:"அழைக்க +91 91598 89998",
-roadL:"அடி ரோடு",gateL:"நுழைவாயில்",house:"1,000 ச.அடி வீடு",car:"கார் 4.5 மீ",real:"உண்மையான வீடுகள், அதே அளவில்",acres:"ஏக்கர்",plotsN:"பிளாட்கள்",concept:"மாதிரி இடத்தில் கருத்து லேஅவுட்",
+roadL:"அடி ரோடு",gateL:"நுழைவாயில்",mapL:"Google Maps-ல் பார்க்க",E:"கிழக்கு",W:"மேற்கு",house:"1,000 ச.அடி வீடு",car:"கார் 4.5 மீ",real:"உண்மையான வீடுகள், அதே அளவில்",acres:"ஏக்கர்",plotsN:"பிளாட்கள்",concept:"மாதிரி இடத்தில் கருத்து லேஅவுட்",
 nAv:"காலி பிளாட்கள்",nMin:"சிறிய பிளாட்",nFrom:"தொடக்க விலை",nRoad:"அகலமான ரோடு",cents:"சென்ட்",ft:"அடி",
 rulesTn:"DTCP · TNCDBR 2019, விதி 47",rulesKa:"BDA RMP-2015 · கர்நாடகா 2025 லேஅவுட் விதிகள்",compTn:"தமிழ்நாடு ஒருங்கிணைந்த வளர்ச்சி, கட்டட விதிகள் 2019-ன்படி சரிபார்த்தது. இறுதி அனுமதி DTCP-யிடம்.",compKa:"BDA, BMRDA லேஅவுட் விதிகளின்படி சரிபார்த்தது. இறுதி அனுமதி திட்ட அதிகாரியிடம்; முதலில் DC conversion, K-RERA.",
 miniNote:"ஒரு விதியின் மேல் வைத்தால் வரைபடத்தில் அது எங்கே என்று தெரியும்.",open:"லேஅவுட்டைத் திற",soon:"விரைவில்",price:"தொடக்கம்",perSq:"/ ச.அடி",drive:"",
@@ -384,7 +377,21 @@ const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r
 const TN=()=>TOWNS[st.town],Lname=v=>v[st.lang]??v.en;
 
 /* ================= layout engine (feet → metres, origin at layout centre) ================= */
+const polyArea=P=>Math.abs(P.reduce((a,p,i)=>{const q=P[(i+1)%P.length];return a+p[0]*q[1]-q[0]*p[1]},0)/2);
+const centre=P=>{let a=0,x=0,y=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length],c=p[0]*q[1]-q[0]*p[1];a+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c});return[x/(3*a),y/(3*a)]};
+const inside=(P,x,y)=>P.reduce((r,p,i)=>{const q=P[(i+1)%P.length];return(p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0]?!r:r},false);
+const box=P=>{const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x=Math.min(...X),y=Math.min(...Y);return{x,y,w:Math.max(...X)-x,h:Math.max(...Y)-y}};
+/* a layout traced from its site map: plot, road and open-space shapes in feet */
+function buildTraced(v){const s=v.shape,b=box(s.boundary),W=b.w,H=b.h,M=(x,y)=>[(x-W/2)*FT,(y-H/2)*FT],len=L=>L.slice(1).reduce((a,p,i)=>a+Math.hypot(p[0]-L[i][0],p[1]-L[i][1]),0);
+ const A={plots:0,roads:0,open:{},roadW:[],minPlot:1e9,stripD:0,site:polyArea(s.boundary),n:s.plots.length,sizes:new Set()};
+ const plots=s.plots.map(q=>{const c=box(q.pts),area=q.area||Math.round(polyArea(q.pts));A.plots+=area;A.minPlot=Math.min(A.minPlot,area);A.sizes.add(cents(area));
+  return{n:q.n,x:c.x,y:c.y,w:q.w,d:q.d,face:q.face,corner:!!q.corner,status:q.status,P:q.pts,c:centre(q.pts),bw:c.w,road:q.road,area,price:q.price||Math.round(area*v.rate/1000)*1000}});
+ const roads=s.roads.map(r=>{const l=len(r.line);A.roads+=l*r.width;A.roadW.push([r.width,l]);return{line:r.line,d:r.width,len:l}});
+ const opens=(s.opens||[]).map(o=>{const c=box(o.pts);A.open[o.k]=(A.open[o.k]||0)+polyArea(o.pts);if(o.k==="osr")A.stripD=Math.max(A.stripD,Math.min(c.w,c.h));return{k:o.k,pts:o.pts,x:c.x,y:c.y,w:c.w,h:c.h}});
+ Object.assign(v,{plots,roads,opens,A,M,Wm:W*FT,Hm:H*FT,imgs:v.imgs||[],gate:s.entrance,cfg:{W,H,vroads:[],seq:[{t:"row",w:Math.min(...plots.map(q=>q.bw))}]}})}
 function build(v){
+ v.rot=v.rot||0;v.seed=v.seed||7;v.map=v.map||`https://www.google.com/maps/search/?api=1&query=${v.ll[0]},${v.ll[1]}`;
+ if(v.shape)return buildTraced(v);
  const g=v.cfg,W=g.W,H=g.H,M=(fx,fy)=>[(fx-W/2)*FT,(fy-H/2)*FT];
  let seed=v.seed;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const segs=[];let cx=0;g.vroads.forEach(r=>{if(r.x>cx)segs.push([cx,r.x]);cx=r.x+r.w});if(cx<W)segs.push([cx,W]);
@@ -406,7 +413,9 @@ function build(v){
   else{const hh=H-y;segs.forEach((s,si)=>{let x=s[0];(it.parts[si]||[]).forEach(([k,w])=>{const ww=w==="rest"?s[1]-x:w;addOpen(k,x,y,ww,hh);x+=ww})});A.stripD=hh;y=H}
   prev=it.t}
  g.vroads.forEach(r=>{roads.push({x:r.x,y:0,w:r.w,h:H,d:r.w,vert:true});A.roads+=r.w*H;A.roadW.push([r.w,H])});
- Object.assign(v,{plots,roads,opens,A,M,Wm:W*FT,Hm:H*FT});
+ /* real status and price, when known: list:{"4":{status:"bk",price:1500000}} */
+ plots.forEach(q=>{q.c=[q.x+q.w/2,q.y+q.d/2];q.bw=q.w;Object.assign(q,(v.list||{})[q.n])});
+ const g0=g.vroads[0];Object.assign(v,{plots,roads,opens,A,M,Wm:W*FT,Hm:H*FT,gate:v.gate||{at:[g0.x+g0.w/2,H],dir:0,width:g0.w}});
 }
 TOWNS.forEach(build);
 
@@ -422,7 +431,7 @@ function checks(v){const A=v.A,o=A.open,site=A.site,ex=site-A.roads,ta=st.lang==
   add(A.stripD*FT>=10,`OSR width ${m(A.stripD)} (10 m needed)`,`OSR அகலம் ${m(A.stripD)} (10 மீ தேவை)`,"osr");
   add((o.pp||0)>=.01*ex,`Public purpose ${pct(o.pp||0,ex)} (1% needed)`,`பொது நோக்கம் ${pct(o.pp||0,ex)} (1% தேவை)`,"pp");
   add(m2(A.minPlot)>=72,`Smallest plot ${m2(A.minPlot).toFixed(0)} m² (72 m² minimum)`,`சிறிய பிளாட் ${m2(A.minPlot).toFixed(0)} ச.மீ (குறைந்தது 72)`,"plot");
-  add(true,"Corner plots splayed 3 × 3 m at junctions","சந்திப்புகளில் மூலை பிளாட்களுக்கு 3 × 3 மீ வெட்டு","corner");
+  if(!v.shape)add(true,"Corner plots splayed 3 × 3 m at junctions","சந்திப்புகளில் மூலை பிளாட்களுக்கு 3 × 3 மீ வெட்டு","corner");
   add(true,m2(site)>10000?"Over 1 ha: 10% EWS plots required":"Under 1 ha: no EWS plots required",m2(site)>10000?"1 ஹெக்டேருக்கு மேல்: 10% EWS பிளாட் தேவை":"1 ஹெக்டேருக்குக் குறைவு: EWS தேவையில்லை","plot");
   add(true,"Over 8 plots: TNRERA registration before sale","8-க்கு மேல் பிளாட்: விற்பனைக்கு முன் TNRERA பதிவு","bnd",true);
  }else{
@@ -432,7 +441,7 @@ function checks(v){const A=v.A,o=A.open,site=A.site,ex=site-A.roads,ta=st.lang==
   add((o.util||0)>=.02*site,`Utilities ${pct(o.util||0,site)} for STP, transformer, water (2%)`,`பயன்பாட்டு இடம் ${pct(o.util||0,site)} (2%)`,"util");
   add(A.roadW.every(([w])=>w*FT>=9)&&A.roadW.some(([w])=>w*FT>=12),`Roads ${widths}; main roads 12 m`,`ரோடுகள் ${widths}; முதன்மை 12 மீ`,"road");
   add(m2(A.minPlot)>=50,`Smallest site ${m2(A.minPlot).toFixed(0)} m², 9 m frontage (50 m², 6 m minimum)`,`சிறிய மனை ${m2(A.minPlot).toFixed(0)} ச.மீ, முன்பக்கம் 9 மீ`,"plot");
-  add(true,"Corner sites splayed 3 × 3 m at junctions","சந்திப்புகளில் மூலை மனைகளுக்கு 3 × 3 மீ வெட்டு","corner");
+  if(!v.shape)add(true,"Corner sites splayed 3 × 3 m at junctions","சந்திப்புகளில் மூலை மனைகளுக்கு 3 × 3 மீ வெட்டு","corner");
   add(true,"Under 50 ha: no environmental clearance needed","50 ஹெக்டேருக்குக் குறைவு: சுற்றுச்சூழல் அனுமதி தேவையில்லை","bnd");
   add(true,"DC conversion, layout approval, then K-RERA before sale","DC conversion, லேஅவுட் அனுமதி, பிறகு விற்பனைக்கு முன் K-RERA","bnd",true);
  }
@@ -442,6 +451,7 @@ function checks(v){const A=v.A,o=A.open,site=A.site,ex=site-A.roads,ta=st.lang==
 const svg=$("map");
 const polyOf=(v,P)=>"M"+P.map(p=>v.M(p[0],p[1]).map(n=>n.toFixed(3)).join(" ")).join("L")+"Z";
 const rectOf=(v,x,y,w,h)=>polyOf(v,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+const bndOf=v=>v.shape?polyOf(v,v.shape.boundary):rectOf(v,0,0,v.cfg.W,v.cfg.H);
 const DEFS=`<defs>
  <pattern id="furrow" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 1.6H3.2" stroke="#fff" stroke-opacity=".035" stroke-width=".7"/></pattern>
  <pattern id="bkh" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#EBC67E"/><path d="M0 0V1.5" stroke="#C8994A" stroke-width=".38" stroke-opacity=".55"/></pattern>
@@ -450,13 +460,21 @@ const DEFS=`<defs>
 const FILLS={av:"#A8D5A8",bk:"url(#bkh)",sd:"#A9A59A"},SIDES={av:"#648F66",bk:"#A67F3D",sd:"#747068"};
 const tree=(x,y,r)=>`<use href="#tr" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${r.toFixed(2)})"/>`;
 /* farmland around the site, drawn in the same style as the plan */
-function groundSVG(v){let sd=v.seed*97+5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,W=v.Wm,H=v.Hm,U=W/100,gate=v.cfg.vroads[0],gx=v.M(gate.x+gate.w/2,0)[0],gw=gate.w*FT;
+function groundSVG(v){let sd=v.seed*97+5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,W=v.Wm,H=v.Hm,U=W/100,[gx,by]=v.M(...v.gate.at),gw=v.gate.width*FT,ga=(v.gate.dir||0)*Math.PI/180;
  let h=`<rect x="-6000" y="-6000" width="12000" height="12000" fill="#22332A"/>`;
  for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){const w=64*U,d=52*U,x=i*w+(j&1?18*U:0)-14*U,y=j*d-9*U;h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect width="${(w-2.4*U).toFixed(1)}" height="${(d-2.4*U).toFixed(1)}" rx="${1.6*U}" fill="${["#283C30","#2B4032","#25382D","#2F4433"][Math.floor(R()*4)]}"/><rect width="${(w-2.4*U).toFixed(1)}" height="${(d-2.4*U).toFixed(1)}" fill="url(#furrow)" ${R()<.5?"":`opacity=".5"`}/></g>`}
- const [,by]=v.M(0,v.cfg.H);h+=`<rect x="${gx-gw/2-.9}" y="${by}" width="${gw+1.8}" height="${H*3}" fill="#8E8A78"/><rect x="${gx-gw/2+.4}" y="${by}" width="${gw-.8}" height="${H*3}" fill="#4E5453"/><path d="M${gx} ${by+3}V${by+H*3}" stroke="#F4EFE2" stroke-opacity=".7" stroke-width=".2" stroke-dasharray="2.4 2"/>`;
- const T=[];for(let i=0;i<150;i++){const x=(R()-.5)*W*3.6,y=(R()-.5)*H*4.4,r=(1.5+R()*1.9)*Math.sqrt(U);if(Math.abs(x)<W/2+7&&Math.abs(y)<H/2+7||y>0&&Math.abs(x-gx)<gw/2+5)continue;T.push([x,y,r]);if(R()<.45)T.push([x+r*1.5,y+r*.6,r*.75])}
+ h+=`<g transform="translate(${gx} ${by}) rotate(${v.gate.dir||0})"><rect x="${-gw/2-.9}" width="${gw+1.8}" height="${H*3}" fill="#8E8A78"/><rect x="${-gw/2+.4}" width="${gw-.8}" height="${H*3}" fill="#4E5453"/><path d="M0 3V${H*3}" stroke="#F4EFE2" stroke-opacity=".7" stroke-width=".2" stroke-dasharray="2.4 2"/></g>`;
+ const T=[];for(let i=0;i<150;i++){const x=(R()-.5)*W*3.6,y=(R()-.5)*H*4.4,r=(1.5+R()*1.9)*Math.sqrt(U);if(Math.abs(x)<W/2+7&&Math.abs(y)<H/2+7||(-(x-gx)*Math.sin(ga)+(y-by)*Math.cos(ga)>0&&Math.abs((x-gx)*Math.cos(ga)+(y-by)*Math.sin(ga))<gw/2+5))continue;T.push([x,y,r]);if(R()<.45)T.push([x+r*1.5,y+r*.6,r*.75])}
  return h+T.sort((a,b)=>a[1]-b[1]).map(q=>tree(...q)).join("")}
-function openSVG(v,o,mini){const [x,y]=v.M(o.x,o.y),w=o.w*FT,d=o.h*FT,green=o.k==="osr"||o.k==="park"||o.k==="buf";
+function openTraced(v,o,mini){const green=o.k==="osr"||o.k==="park"||o.k==="buf";let sd=v.seed*31+o.x|0||9;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ let h=`<path d="${polyOf(v,o.pts)}" fill="${green?"#7FAE72":o.k==="util"?"#C9C4B6":"#DCCDA6"}" stroke="#FBF7EC" stroke-width=".3"/>`;
+ if(green&&!mini)for(let i=0,k=0;i<200&&k<Math.min(26,polyArea(o.pts)/900);i++){const x=o.x+R()*o.w,y=o.y+R()*o.h;if([[0,0],[7,0],[-7,0],[0,7],[0,-7]].every(d=>inside(o.pts,x+d[0],y+d[1]))){h+=tree(...v.M(x,y),1+R()*.7);k++}}
+ return h}
+function roadsTraced(v,K,sans){const D=r=>"M"+r.line.map(p=>v.M(...p).join(" ")).join("L"),ln=(r,c,w,x="")=>`<path d="${D(r)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+ return v.roads.map(r=>ln(r,"#E9E1CE",r.d*FT)).join("")+v.roads.map(r=>ln(r,"#535958",(r.d-2*K)*FT,'stroke-linecap="square"')).join("")+v.roads.map(r=>ln(r,"#F4EFE2",.2,'stroke-opacity=".75" stroke-dasharray="2.4 2"')).join("")+v.roads.filter(r=>r.len*FT>28).map(r=>{
+  let bi=0,bl=0;r.line.slice(1).forEach((p,i)=>{const l=Math.hypot(p[0]-r.line[i][0],p[1]-r.line[i][1]);if(l>bl){bl=l;bi=i}});const a=v.M(...r.line[bi]),b=v.M(...r.line[bi+1]);let an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;if(an>90||an<=-90)an+=180;if(an>=89)an-=180;const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+  return`<text x="${x}" y="${y}" dy=".35em" transform="rotate(${an} ${x} ${y})" font-size="${Math.min(2.1,r.d*FT/3.6)}" fill="#FBF7EC" font-weight="600" text-anchor="middle" ${sans} style="paint-order:stroke;stroke:#535958;stroke-width:1.5;stroke-linejoin:round">${r.d} ${esc(t("roadL"))} · ${(r.d*FT).toFixed(2)} m</text>`}).join("")}
+function openSVG(v,o,mini){if(o.pts)return openTraced(v,o,mini);const [x,y]=v.M(o.x,o.y),w=o.w*FT,d=o.h*FT,green=o.k==="osr"||o.k==="park"||o.k==="buf";
  let h=`<path d="${rectOf(v,o.x,o.y,o.w,o.h)}" fill="${green?"#7FAE72":o.k==="util"?"#C9C4B6":"#DCCDA6"}" stroke="#FBF7EC" stroke-width=".3"/>`;
  if(green&&w>12&&d>6){const n=Math.max(2,Math.round(w/18)),st_=w/n,a=Math.min(d*.2,7);let P=`M${x} ${y+d/2}`;for(let i=0;i<n;i++)P+=`q${st_/2} ${i%2?a*2:-a*2} ${st_} 0`;
   h+=`<path d="${P}" fill="none" stroke="#EFE5CB" stroke-width="${Math.min(1.5,d*.13)}"/>`;
@@ -468,28 +486,30 @@ function layoutSVG(v,mini){
  const vr=v.cfg.vroads,touch=x=>vr.some(r=>r.x===x||r.x+r.w===x),pad=mini?0:5;
  let h=`<g class="lay" transform="rotate(${v.rot})">`;
  if(!mini)h+=`<g class="gGround" pointer-events="none">${groundSVG(v)}</g>`;
- h+=`<g class="gBase" pointer-events="none">${mini?"":`<path d="${rectOf(v,-pad+3,-pad+5,W+pad*2,H+pad*2)}" fill="#0B130E" fill-opacity=".38"/>`}<path d="${rectOf(v,-pad,-pad,W+pad*2,H+pad*2)}" fill="#D3C29C"/></g>`;
- h+=`<g class="gRoads" data-k="road">${v.roads.map(r=>`<path d="${rectOf(v,r.x,r.y,r.w,r.h)}" fill="#E9E1CE"/>`).join("")}${v.roads.map(r=>{
+ const slab=v.shape?`<path d="${bndOf(v)}" transform="translate(.8 1.4)" fill="#0B130E" stroke="#0B130E" stroke-width="${pad*FT*2}" opacity=".38"/><path d="${bndOf(v)}" fill="#D3C29C" stroke="#D3C29C" stroke-width="${pad*FT*2}"/>`:(mini?"":`<path d="${rectOf(v,-pad+3,-pad+5,W+pad*2,H+pad*2)}" fill="#0B130E" fill-opacity=".38"/>`)+`<path d="${rectOf(v,-pad,-pad,W+pad*2,H+pad*2)}" fill="#D3C29C"/>`;
+ h+=`<g class="gBase" pointer-events="none">${slab}</g>`;
+ const clip=`clip-${mini?"m":"s"}`;if(v.shape)h+=`<clipPath id="${clip}"><path d="${bndOf(v)}"/></clipPath>`;
+ h+=v.shape?`<g class="gRoads" data-k="road" clip-path="url(#${clip})">${roadsTraced(v,K,sans)}</g>`:`<g class="gRoads" data-k="road">${v.roads.map(r=>`<path d="${rectOf(v,r.x,r.y,r.w,r.h)}" fill="#E9E1CE"/>`).join("")}${v.roads.map(r=>{
    const a=r.vert?[r.x+K,r.y,r.w-2*K,r.h]:[r.x-(touch(r.x)&&r.x>0?K+.5:0),r.y+K,r.w+(touch(r.x)&&r.x>0?K+.5:0)+(touch(r.x+r.w)&&r.x+r.w<W?K+.5:0),r.h-2*K],[x0,y0]=v.M(r.x,r.y),[x1,y1]=v.M(r.x+r.w,r.y+r.h);
    return`<path d="${rectOf(v,...a)}" fill="#535958"/><path d="${r.vert?`M${(x0+x1)/2} ${y0}V${y1}`:`M${x0+1.5} ${(y0+y1)/2}H${x1}`}" stroke="#F4EFE2" stroke-opacity=".75" stroke-width=".2" stroke-dasharray="2.4 2"/>`}).join("")}
   ${v.roads.filter(r=>r.vert||r.w*FT>40).map(r=>{const [cx,cy]=v.M(r.x+r.w/2,r.y+r.h/2),f=Math.min(isM()&&!big?2.7:2.1,r.d*FT/3.6);return`<text x="${cx}" y="${cy}" dy=".35em" font-size="${f}" fill="#FBF7EC" font-weight="600" text-anchor="middle" ${sans} style="paint-order:stroke;stroke:#535958;stroke-width:1.5;stroke-linejoin:round" ${r.vert?`transform="rotate(-90 ${cx} ${cy})"`:""}>${r.d} ${esc(t("roadL"))} · ${(r.d*FT).toFixed(2)} m</text>`}).join("")}</g>`;
- h+=`<g class="gOpen">${v.opens.map(o=>{const [cx,cy]=v.M(o.x+o.w/2,o.y+o.h/2),N=KIND[o.k];return`<g data-k="${o.k}">${openSVG(v,o,mini)}`+(o.w*FT>14&&o.h*FT>8?`<text x="${cx}" y="${cy}" dy=".35em" text-anchor="middle" font-size="${Math.min(big?5:isM()?3.4:2.7,o.w*FT/9)}" fill="#fff" font-family="${fam}, sans-serif" font-weight="600" style="paint-order:stroke;stroke:#2F5A3B;stroke-width:${big?1.5:1};stroke-linejoin:round">${esc(L==="ta"?N[1]:N[0])}</text>`:"")+`</g>`}).join("")}</g>`;
+ h+=`<g class="gOpen">${v.opens.map(o=>{const [cx,cy]=v.M(...(o.pts?centre(o.pts):[o.x+o.w/2,o.y+o.h/2])),N=KIND[o.k];return`<g data-k="${o.k}">${openSVG(v,o,mini)}`+(o.w*FT>14&&o.h*FT>8?`<text x="${cx}" y="${cy}" dy=".35em" text-anchor="middle" font-size="${Math.min(big?5:isM()?3.4:2.7,o.w*FT/9)}" fill="#fff" font-family="${fam}, sans-serif" font-weight="600" style="paint-order:stroke;stroke:#2F5A3B;stroke-width:${big?1.5:1};stroke-linejoin:round">${esc(L==="ta"?N[1]:N[0])}</text>`:"")+`</g>`}).join("")}</g>`;
  if(!mini)h+=`<g class="gSide">${v.plots.map(q=>`<path d="${polyOf(v,q.P)}" transform="translate(0 ${q.status==="sd"?.3:1.2})" fill="${SIDES[q.status]}"/>`).join("")}</g>`;
- h+=`<g class="gPlots" data-k="plot">${v.plots.map((q,i)=>{const [cx,cy]=v.M(q.x+q.w/2,q.y+q.d/2),d=polyOf(v,q.P);return`<g class="plot${q.corner?" cnr":""}" data-i="${i}"><path class="f" d="${d}" fill="${FILLS[q.status]}"/><path class="o" d="${d}" fill="none" stroke="#FBF7EC" stroke-width="${mini?.3:.42}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${mini?0:1}"/>${mini?"":`<g class="num" pointer-events="none" text-anchor="middle" fill="#1C2A22" ${sans}><text class="nn" x="${cx}" y="${cy}" font-size="${nf}" font-weight="600">${q.n}</text><text class="sz" x="${cx}" y="${cy+2.5}" font-size="1.42" fill-opacity=".78">${q.area.toLocaleString("en-IN")} ft²</text></g>`}</g>`}).join("")}</g>`;
- const bnd=rectOf(v,0,0,W,H);
+ h+=`<g class="gPlots" data-k="plot">${v.plots.map((q,i)=>{const [cx,cy]=v.M(...q.c),d=polyOf(v,q.P);return`<g class="plot${q.corner?" cnr":""}" data-i="${i}"><path class="f" d="${d}" fill="${FILLS[q.status]}"/><path class="o" d="${d}" fill="none" stroke="#FBF7EC" stroke-width="${mini?.3:.42}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${mini?0:1}"/>${mini?"":`<g class="num" pointer-events="none" text-anchor="middle" fill="#1C2A22" ${sans}><text class="nn" x="${cx}" y="${cy}" font-size="${Math.min(nf,q.bw*FT/2.4)}" font-weight="600">${q.n}</text><text class="sz" x="${cx}" y="${cy+2.5}" font-size="1.42" fill-opacity=".78">${q.area.toLocaleString("en-IN")} ft²</text></g>`}</g>`}).join("")}</g>`;
+ const bnd=bndOf(v);
  if(!mini)h+=`<path class="bndD" d="${bnd}" fill="none" stroke="#FBF7EC" stroke-width="${big?1.2:.6}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
  h+=mini?`<path class="bndP" data-k="bnd" d="${bnd}" fill="none" stroke="#C8A46A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`:`<path class="bndP" data-k="bnd" d="${bnd}" fill="none" stroke="#FBF7EC" stroke-width="${big?1.2:.6}" opacity="0"/>`;
- if(!mini){const g=vr[0],[gx0,gy]=v.M(g.x,H),gw=g.w*FT,s=big?2:1,gf=big?5:isM()?3.2:2.5;let T="";
-  v.roads.filter(r=>!r.vert).forEach(r=>{for(let x=r.x+30;x<r.x+r.w-8;x+=60)[2,r.h-2].forEach(o=>{const [a,b]=v.M(x,r.y+o);T+=tree(a,b,.95)})});
-  h+=`<g class="gDeco" pointer-events="none">${T}<g><rect x="${gx0-s}" y="${gy-1.1*s+.7}" width="${gw+2*s}" height="${2*s}" fill="#0B130E" fill-opacity=".4"/><rect x="${gx0-s*.6}" y="${gy-s*.6}" width="${gw+1.2*s}" height="${1.1*s}" fill="#FBF7EC"/><path d="M${gx0+1} ${gy-.05*s}H${gx0+gw-1}" stroke="#B08B4C" stroke-width="${.28*s}"/><rect x="${gx0-1.3*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/><rect x="${gx0+gw-.7*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/></g>
-   <text x="${gx0+gw+2.6*s}" y="${gy+gf*1.75}" font-size="${gf}" fill="#FBF7EC" font-weight="600" ${sans} style="paint-order:stroke;stroke:#22332A;stroke-width:.9">${esc(t("gateL"))}</text></g><g class="gDim" pointer-events="none"></g><g class="gGhost" pointer-events="none"></g>`}
+ if(!mini){const g=v.gate,[ax,ay]=v.M(...g.at),gw=g.width*FT,gx0=-gw/2,gy=0,s=big?2:1,gf=big?5:isM()?3.2:2.5;let T="";
+  v.roads.filter(r=>!r.vert&&!r.line).forEach(r=>{for(let x=r.x+30;x<r.x+r.w-8;x+=60)[2,r.h-2].forEach(o=>{const [a,b]=v.M(x,r.y+o);T+=tree(a,b,.95)})});
+  h+=`<g class="gDeco" pointer-events="none">${T}<g transform="translate(${ax} ${ay}) rotate(${g.dir||0})"><rect x="${gx0-s}" y="${gy-1.1*s+.7}" width="${gw+2*s}" height="${2*s}" fill="#0B130E" fill-opacity=".4"/><rect x="${gx0-s*.6}" y="${gy-s*.6}" width="${gw+1.2*s}" height="${1.1*s}" fill="#FBF7EC"/><path d="M${gx0+1} ${gy-.05*s}H${gx0+gw-1}" stroke="#B08B4C" stroke-width="${.28*s}"/><rect x="${gx0-1.3*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/><rect x="${gx0+gw-.7*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/>
+   <text x="${gx0+gw+2.6*s}" y="${gy+gf*1.75}" ${g.dir?`transform="rotate(${-g.dir} ${gx0+gw+2.6*s} ${gf*1.75})"`:""} font-size="${gf}" fill="#FBF7EC" font-weight="600" ${sans} style="paint-order:stroke;stroke:#22332A;stroke-width:.9">${esc(t("gateL"))}</text></g></g><g class="gDim" pointer-events="none"></g><g class="gGhost" pointer-events="none"></g>`}
  return h+`</g>`}
 
 /* ================= story stage ================= */
 let vw=innerWidth,vh=innerHeight,curCam=null,camAnim=null,lastN=-1;
 const isM=()=>vw<980;
 function fitW(v){const aspect=vw/vh,bw=v.Wm,bh=v.Hm;return isM()?Math.max(bw*1.13,bh*1.75*aspect):Math.max(bw*1.75,bh*1.64*aspect)}
-function cw0(v){const g=v.imgs[0],aspect=vw/vh,hx=Math.min(-g[1],g[1]+g[3]),hy=Math.min(-g[2],g[2]+g[3]);return Math.min(3300,2*hx*.97,2*hy*aspect*.97)}
+function cw0(v){if(!v.imgs.length)return fitW(v)*4;const g=v.imgs[0],aspect=vw/vh,hx=Math.min(-g[1],g[1]+g[3]),hy=Math.min(-g[2],g[2]+g[3]);return Math.min(3300,2*hx*.97,2*hy*aspect*.97)}
 function cam(p){const v=TN();let w,cx=0,cy=0;
  if(st.scale&&p>=.97){w=isM()?Math.max(240,v.Wm*2.4):Math.max(420,v.Wm*3.2);cy=v.Hm*-.3}
  else{const k=sm(0,.33,p),fw=fitW(v);w=Math.exp(lerp(Math.log(cw0(v)),Math.log(fw),k));
@@ -501,12 +521,13 @@ let mapOn=false;
 function needMap(){if(mapOn)return;mapOn=true;svg.querySelectorAll("image[data-h]").forEach(e=>e.setAttribute("href",e.dataset.h))}
 function renderStage(){const v=TN();
  svg.innerHTML=DEFS+`<g id="imgs">${v.imgs.map(g=>`<image id="${g[0]}" ${mapOn?"href":"data-h"}="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}" preserveAspectRatio="none"/>`).join("")}</g>
- <mask id="outside"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${rectOf(v,0,0,v.cfg.W,v.cfg.H)}" fill="#000" transform="rotate(${v.rot})"/></mask>
+ <mask id="outside"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${bndOf(v)}" fill="#000" transform="rotate(${v.rot})"/></mask>
  <rect id="dim" x="-4000" y="-4000" width="8000" height="8000" fill="#07090C" opacity="0" mask="url(#outside)"/>
  <g id="pin" display="none"><circle id="pin1" fill="#C8A46A"/><circle id="pin2" fill="none" stroke="#C8A46A" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
  ${layoutSVG(v,false)}<g id="gReal" pointer-events="none"></g>`;
- bindPlots();$("cll").textContent=`${v.ll[0].toFixed(6)}° N · ${v.ll[1].toFixed(6)}° E`;$("csno").textContent=`S.F. No. ${v.sno} (sample)`;
- $("townSeg").innerHTML=TOWNS.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===st.town}">${esc(Lname(x))}</button>`).join("");
+ $("vScale").style.display=v.imgs.length?"":"none";$("cmap").href=v.map;$("cmap").textContent=t("mapL");
+ bindPlots();$("cll").textContent=`${v.ll[0].toFixed(6)}° N · ${v.ll[1].toFixed(6)}° E`;$("csno").textContent=`S.F. No. ${v.sno}${v.sample===false?"":" (sample)"}`;
+ $("townSeg").innerHTML=TOWNS.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===st.town}">${esc(Lname(x))}</button>`).join("");{const b=$("townSeg").children[st.town];$("townSeg").scrollLeft=b.offsetLeft-$("townSeg").offsetLeft-20}
  $("townSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>switchTown(+b.dataset.i,true));
  for(const k of["av","bk","sd"])$("lg-"+k).textContent=v.plots.filter(q=>q.status===k).length;
  $("ticker").textContent=`${v.ll[0].toFixed(4)}° N · ${v.ll[1].toFixed(4)}° E — ${TOWNS.length} ${st.lang==="ta"?"லேஅவுட்கள்":"live layouts"} · ${TOWNS.reduce((a,x)=>a+x.A.n,0)} ${t("plotsN")}`;
@@ -553,7 +574,7 @@ function frame(){
 
 /* interaction */
 const tip=$("tip");let hovI=null;
-function dimFor(v,q){const M=v.M,[x0,y0]=M(q.x,q.y),[x1,y1]=M(q.x+q.w,q.y+q.d),big=v.Wm>200,o=big?2.4:1.8,tk=.6,fs=big?1.7:1.45,lab=f=>`${f}'-0" · ${(f*FT).toFixed(2)} m`;
+function dimFor(v,q){if(v.shape)return`<path d="${polyOf(v,q.P)}" fill="none" stroke="#14211A" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;const M=v.M,[x0,y0]=M(q.x,q.y),[x1,y1]=M(q.x+q.w,q.y+q.d),big=v.Wm>200,o=big?2.4:1.8,tk=.6,fs=big?1.7:1.45,lab=f=>`${f}'-0" · ${(f*FT).toFixed(2)} m`;
  const ls=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#14211A" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
  const yb=q.face==="N"?y1:y0,yT=q.face==="N"?y1+o:y0-o,xR=x1+o;
  return`<path d="${polyOf(v,q.P)}" fill="none" stroke="#14211A" stroke-width="2.6" vector-effect="non-scaling-stroke"/>`+ls(x0,yT,x1,yT)+ls(x0,yb,x0,yT)+ls(x1,yb,x1,yT)+ls(x0-tk,yT+tk,x0+tk,yT-tk)+ls(x1-tk,yT+tk,x1+tk,yT-tk)+
@@ -562,25 +583,25 @@ function dimFor(v,q){const M=v.M,[x0,y0]=M(q.x,q.y),[x1,y1]=M(q.x+q.w,q.y+q.d),b
  `<text x="${xR+fs*.6}" y="${(y0+y1)/2}" font-size="${fs}" fill="#14211A" font-weight="600" font-family="JetBrains Mono, monospace" transform="rotate(90 ${xR+fs*.6} ${(y0+y1)/2})" text-anchor="middle" style="paint-order:stroke;stroke:#FBF7EC;stroke-width:.8;stroke-linejoin:round">${lab(q.d)}</text>`}
 function showDims(){const v=TN(),i=st.sel??hovI;q$(".gDim").innerHTML=i==null?"":dimFor(v,v.plots[i]);qa(".plot").forEach((g,j)=>g.style.opacity=st.sel!=null&&j!==st.sel?.5:1)}
 function bindPlots(){qa(".plot").forEach(g=>{const i=+g.dataset.i;
- g.addEventListener("pointerenter",e=>{if(st.p<.7)return;hovI=i;showDims();const q=TN().plots[i];if(e.pointerType==="mouse"){tip.innerHTML=`<b>${esc(t("plot"))} ${q.n}</b> · ${q.area.toLocaleString("en-IN")} sq ft · ${cents(q.area)} ${esc(t("cents"))} · ${esc(t(q.face))}<br>${q.w}' × ${q.d}' · ${q.status==="sd"?esc(t("sd")):inr(q.price)}`;tip.style.opacity=1}});
+ g.addEventListener("pointerenter",e=>{if(st.p<.7)return;hovI=i;showDims();const q=TN().plots[i];if(e.pointerType==="mouse"){tip.innerHTML=`<b>${esc(t("plot"))} ${q.n}</b> · ${q.area.toLocaleString("en-IN")} sq ft · ${cents(q.area)} ${esc(t("cents"))}${q.face?" · "+esc(t(q.face)):""}<br>${q.w}' × ${q.d}' · ${q.status==="sd"?esc(t("sd")):inr(q.price)}`;tip.style.opacity=1}});
  g.addEventListener("pointermove",e=>{tip.style.left=Math.min(e.clientX+16,vw-280)+"px";tip.style.top=e.clientY+16+"px"});
  g.addEventListener("pointerleave",()=>{hovI=null;showDims();tip.style.opacity=0});
  g.addEventListener("click",()=>{if(st.p<.7||dragMoved)return;openPlot(i)})})}
 function openPlot(i){st.sel=i;const v=TN(),q=v.plots[i],c=cents(q.area),ta=st.lang==="ta";showDims();tip.style.opacity=0;
  const col={av:"var(--av)",bk:"var(--bk)",sd:"var(--sd)"}[q.status];
  const msg=encodeURIComponent(`THEA PROMOTER · ${v.en} · Plot ${q.n} · ${c} cent (${q.w} x ${q.d} ft)`);
- $("panel").innerHTML=`<button class="x" id="px" aria-label="Close">×</button><p class="cap">${esc(Lname(v))} · S.F. No. ${v.sno} (sample)</p>
+ $("panel").innerHTML=`<button class="x" id="px" aria-label="Close">×</button><p class="cap">${esc(Lname(v))} · S.F. No. ${v.sno}${v.sample===false?"":" (sample)"}</p>
  <h3>${esc(t("plot"))} ${q.n}</h3><span class="chip"><i style="background:${col}"></i>${esc(t(q.status))}</span>
  <div class="facts"><div><span class="cap">${esc(t("area"))}</span><b>${q.area.toLocaleString("en-IN")} sq ft</b><small>${c} ${esc(t("cents"))} · ${m2(q.area).toFixed(1)} m²</small></div>
  <div><span class="cap">${esc(t("dims"))}</span><b>${q.w}' × ${q.d}'</b><small>${(q.w*FT).toFixed(2)} × ${(q.d*FT).toFixed(2)} m</small></div>
- <div><span class="cap">${esc(t("facing"))}</span><b>${esc(t(q.face))}</b></div><div><span class="cap">${esc(t("road"))}</span><b>${roadFor(v,q)} ft · ${(roadFor(v,q)*FT).toFixed(2)} m</b></div>
+ ${q.face?`<div><span class="cap">${esc(t("facing"))}</span><b>${esc(t(q.face))}</b></div>`:""}<div><span class="cap">${esc(t("road"))}</span><b>${roadFor(v,q)} ft · ${(roadFor(v,q)*FT).toFixed(2)} m</b></div>
  <div><span class="cap">${esc(t("corner"))}</span><b>${esc(t(q.corner?"yes":"no"))}</b></div><div><span class="cap">S.F. No.</span><b>${v.sno}</b></div></div>
  ${q.status==="sd"?"":`<div class="price"><b>${inr(q.price)}</b><span>${inr(Math.round(v.rate*435.6))} ${esc(t("perC"))} · ${esc(t("ind"))}</span></div>`}
- <p class="cap" style="margin-top:26px">${esc(t("dist"))}</p><ul class="lead">${v.near.map(n=>`<li>${esc(ta?n[1]:n[0])}<b>${km(v.ll[0],v.ll[1],n[2],n[3]).toFixed(1)} km</b></li>`).join("")}</ul>
+ <p class="cap" style="margin-top:26px">${esc(t("dist"))}</p><ul class="lead">${v.near.map(n=>`<li>${esc(ta?n[1]:n[0])}<b>${km(v.ll[0],v.ll[1],n[2],n[3]).toFixed(1)} km</b></li>`).join("")}</ul><p class="note"><a href="${esc(v.map)}" target="_blank" rel="noopener">${esc(t("mapL"))}</a></p>
  <div class="docs"><div></div><div></div><div></div></div><p class="note">${esc(t("docs"))}</p>
  <div class="actions">${q.status==="sd"?"":`<button class="btn" id="bkp">${esc(t("book"))}</button>`}<a class="btn line" href="https://wa.me/${PHONE}?text=${msg}" target="_blank" rel="noopener">${esc(t("wa"))}</a><a class="btn ghost" href="tel:+${PHONE}">${esc(t("call"))}</a></div>`;
  $("panel").classList.add("open");$("px").onclick=closePlot;const bk=$("bkp");if(bk)bk.onclick=()=>{bookState.town=st.town;bookState.plot=q.n;bookState.step=0;closePlot();renderBook();$("visit").scrollIntoView({behavior:"smooth"})};frame()}
-function roadFor(v,q){const r=v.cfg.seq;let y=0,idx=r.findIndex(s=>{const hit=s.t==="row"&&y===q.y;y+=s.d||0;return hit});const nb=q.face==="N"?r[idx-1]:r[idx+1];return nb&&nb.t==="road"?nb.d:30}
+function roadFor(v,q){if(v.shape)return q.road;const r=v.cfg.seq;let y=0,idx=r.findIndex(s=>{const hit=s.t==="row"&&y===q.y;y+=s.d||0;return hit});const nb=q.face==="N"?r[idx-1]:r[idx+1];return nb&&nb.t==="road"?nb.d:30}
 function closePlot(){if(st.sel==null)return;st.sel=null;$("panel").classList.remove("open");showDims();frame()}
 addEventListener("keydown",e=>{if(e.key==="Escape")closePlot()});
 function toast(s){const el=$("toast");el.textContent=s;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),3400)}
@@ -678,7 +699,7 @@ function renderChecks(){const v=TN(),ta=st.lang==="ta";
 function hilite(k){const m=$("mini");m.querySelectorAll("[data-k],.plot").forEach(e=>{e.style.opacity="";e.style.filter=""});if(!k)return;
  const keep=e=>{const dk=e.dataset.k;if(k==="corner")return e.classList&&e.classList.contains("cnr");if(k==="plot")return dk==="plot";return dk===k||(k==="park"&&dk==="buf")};
  m.querySelectorAll(".gRoads,.gOpen>g,.plot,.bndP").forEach(e=>{const on=k==="corner"?e.classList.contains("cnr"):k==="plot"?e.classList.contains("plot"):keep(e);e.style.opacity=on?1:.12;if(on)e.style.filter="drop-shadow(0 0 1.5px #C8A46A)"})}
-function townCard(v,i){const g=v.imgs[2],lay=`<svg viewBox="${-v.Wm*.95} ${-v.Wm*.71} ${v.Wm*1.9} ${v.Wm*1.425}" preserveAspectRatio="xMidYMid slice"><image href="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="#0E1512" opacity=".18"/><path d="${rectOf(v,0,0,v.cfg.W,v.cfg.H)}" transform="rotate(${v.rot})" fill="none" stroke="#C8A46A" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-dasharray="6 3"/></svg>`;
+function townCard(v,i){const g=v.imgs[2],lay=!g?`<svg viewBox="${-v.Wm*.7} ${-v.Wm*.525} ${v.Wm*1.4} ${v.Wm*1.05}" preserveAspectRatio="xMidYMid meet" style="background:#22332A">${DEFS}${layoutSVG(v,true)}</svg>`:`<svg viewBox="${-v.Wm*.95} ${-v.Wm*.71} ${v.Wm*1.9} ${v.Wm*1.425}" preserveAspectRatio="xMidYMid slice"><image href="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="#0E1512" opacity=".18"/><path d="${rectOf(v,0,0,v.cfg.W,v.cfg.H)}" transform="rotate(${v.rot})" fill="none" stroke="#C8A46A" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-dasharray="6 3"/></svg>`;
  const from=Math.min(...v.plots.filter(q=>q.status==="av").map(q=>q.price)),ta=st.lang==="ta",near=v.near[2];
  return`<button class="town" data-i="${i}"><div class="ph">${lay}</div><div class="bd"><p class="cap">${esc(ta?v.regTa:v.regEn)}</p><h3>${esc(Lname(v))}</h3>
  <div class="row"><span>${ac(v.A.site)} ${esc(t("acres"))} · ${v.A.n} ${esc(t("plotsN"))}</span><b>${esc(t("price"))} ${inr(from)}</b></div>
@@ -716,7 +737,7 @@ function renderBook(){const s=bookState,el=$("book"),v=TOWNS[s.town];
  const bn=$("bn");if(bn)bn.onclick=()=>{save();if(s.step===1&&(!s.name||s.phone.length!==10)){toast(t("need"));return}s.step++;renderBook()};
  const bb=$("bb");if(bb)bb.onclick=()=>{save();s.step--;renderBook()};
  const bs=$("bs");if(bs)bs.onclick=()=>{const msg=`THEA PROMOTER · Site visit request\nLayout: ${v.en}${s.plot?` · Plot ${s.plot}`:""}\nDate: ${days[s.date].toDateString()} · ${s.slot?"Afternoon":"Morning"}\nName: ${s.name}\nPhone: ${s.phone}\nFrom: ${s.from||"-"}\nPickup: ${s.pick?"Yes":"No"}`;open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank","noopener");toast(t("done"))};
- $("visImg").src=v.imgs[2][0]+".jpg";$("visCap").textContent=t("visCap")}
+ $("visImg").src=(v.imgs[2]||["kg18"])[0]+".jpg";$("visCap").textContent=t("visCap")}
 function renderSections(){renderNums();if(counted)countUp();renderMini();renderChecks();renderTowns();renderStandard();renderBook()}
 
 /* reveal on scroll */
