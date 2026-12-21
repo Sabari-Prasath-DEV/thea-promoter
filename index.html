@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="film/m/000.webp" type="image/webp" media="(max-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="film/d/000.webp" type="image/webp" media="(min-aspect-ratio: 9/10)">
 <style>
 :root{--ink950:#F7F2E7;--ink900:#FFFCF5;--ink800:#EEE7D8;--line:#DDD3C0;--mist:#59615B;--paper:#1F2B25;--brass:#82612A;--brass2:#C9A861;--av:#2F7A5B;--bk:#B8925A;--sd:#8A9096;--green:#2E5E4A;
 --disp:"Fraunces",Georgia,serif;--ui:"Inter Tight",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(18px,6vw,96px)}
@@ -41,7 +43,7 @@ html[lang=ta] .seg button{font-family:var(--ui);letter-spacing:0}
 .btn.line{background:none;border:1px solid var(--brass);color:var(--brass)}
 
 /* ---------- story stage ---------- */
-#story{height:640vh;position:relative}
+#story{height:980vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--ink950)}
 #plane{position:absolute;inset:0;z-index:0;transform-origin:50% 58%;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .45s}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -83,6 +85,19 @@ html[lang=ta] .narr h2{font-size:23px;line-height:1.4}
 #map.nonum .num{display:none}
 #tip{position:fixed;z-index:30;pointer-events:none;padding:8px 10px;background:#0E1512ee;border:1px solid var(--line);font:400 11.5px/1.5 var(--mono);white-space:nowrap;opacity:0;transition:opacity .15s}
 #tip b{color:var(--brass);font-weight:500}
+
+/* ---------- scroll film ---------- */
+#stage>#film{position:absolute;inset:0;z-index:1;overflow:hidden;background:#0E1512 url(film/d/000.webp) 50% 50%/cover}
+@media (max-aspect-ratio:9/10){#stage>#film{background-image:url(film/m/000.webp)}}
+#film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0E1512b8,#0E151240 42%,transparent 62%),linear-gradient(0deg,#0E1512a8,transparent 46%)}
+#fcap{position:absolute;left:var(--pad);bottom:clamp(96px,15vh,160px);max-width:min(560px,82vw);pointer-events:none;opacity:0}
+#fcap h2{font:300 clamp(34px,4.8vw,68px)/1.05 var(--disp);letter-spacing:-.01em;margin-top:12px;text-shadow:0 1px 14px #0E1512cc}
+html[lang=ta] #fcap h2{font-size:clamp(26px,3.4vw,46px);line-height:1.35;letter-spacing:0}
+#fcap p{margin-top:12px;font-size:16px;color:#E4E1D6;text-shadow:0 1px 12px #0E1512}
+#fcap .cap{margin:0;font-size:11px;color:var(--brass2)}
+#fnote{position:absolute;right:clamp(18px,4vw,48px);top:88px;max-width:62vw;padding:6px 10px;background:#0E1512b0;font:400 11px/1.4 var(--ui);color:#E4E1D6;text-align:right;pointer-events:none}
+#stage.filming .vig,#stage.filming #plane,#stage.filming .inst,#stage.filming #ctl,#stage.filming #zoom,#stage.filming #narrW{visibility:hidden}
 
 /* ---------- panel ---------- */
 #panel{position:fixed;z-index:45;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--ink900);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:88px 32px 40px}
@@ -211,9 +226,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 </header>
 
 <section id="story" aria-label="Layout">
- <div id="stage">
+ <div id="stage" class="filming">
   <div id="plane"><svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg></div>
   <div class="vig"></div><div class="grain"></div>
+  <div id="film" aria-hidden="true"><canvas id="fcv"></canvas></div>
+  <div id="fcap"></div><p id="fnote" data-t="fnote"></p>
   <div class="hero" id="hero">
    <p class="cap" data-t="eyebrow">Thea Capital · Verified plotted layouts</p>
    <h1 data-t="h1">Land, surveyed to the inch.</h1>
@@ -335,8 +352,9 @@ dil:["Parent documents traced 30 years","Encumbrance certificate","Patta, chitta
 s4:[["List","We take only approved layouts, from promoters we have met."],["Verify","Twelve-point title and approval screening, with the documents on file."],["Draw","The approved plan is drawn on the real site and every plot measured."],["Show","Buyers see true sizes, status and rules. Seller details stay private."]],
 tickets:["Under ₹50 lakh","₹50 lakh – ₹2 crore","₹2 – ₹10 crore","Over ₹10 crore"],intents:["A few plots to hold","A block of plots","A whole layout","Joint development"],
 bk1:"When",bk2:"Who",bk3:"Confirm",morning:"Morning",afternoon:"Afternoon",next:"Continue",back:"Back",send:"Request visit on WhatsApp",bName:"Name",bPhone:"Phone",bFrom:"Coming from",bPick:"Need pickup?",bTown:"Layout",bPlot:"Plot",anyPlot:"Any plot",bDate:"Date",bSlot:"Time",done:"Opening WhatsApp. If it doesn't open, message +91 91598 89998.",need:"Please add your name and a 10-digit phone number.",visCap:"Visits run 7 am – 5 pm, every day.",
-n:{s1:["Tamil Nadu","Bengaluru region"],from:"from",site:"The site sits on real land, at its true size.",bnd:"Boundary registered",bndP:"{a} acres, aligned with the field bunds and tracks around it.",roads:"Roads at true width",roadsP:"{w}. {rule}",openH:"Open space reserved",plotsH:"{n} plots",plotsP:"{sizes}. Corner plots splayed 3 × 3 m at junctions.",liveH:"Live status",liveP:"Available, booked and sold, kept current from the admin panel.",measH:"Measured, not drawn by eye",measP:"Scale bar, north arrow and coordinates. Hover any plot for its dimensions."}},
-ta:{nv1:"லேஅவுட்கள்",nv2:"விதிமுறைகள்",nv3:"ஊர்கள்",nv4:"சரிபார்ப்பு",nv5:"விசிட்",cta:"சைட் விசிட் புக் செய்ய",eyebrow:"தியா கேபிட்டல் · சரிபார்த்த லேஅவுட்கள்",h1:"அங்குலம் வரை அளந்த நிலம்.",hp:"தமிழ்நாடு, பெங்களூருவில் அங்கீகரிக்கப்பட்ட லேஅவுட்கள் — உண்மையான இடத்தில், சரியான அளவில் வரைந்து, நீங்கள் வருவதற்கு முன்பே விதிப்படி சரிபார்த்தவை.",explore:"லேஅவுட்களைப் பாருங்கள்",talk:"தியாவிடம் பேசுங்கள்",skip:"லேஅவுட்டுக்குச் செல்",altL:"உயரம்",plan:"வரைபடம்",model:"மாடல்",scale:"அளவு சோதனை",av:"காலி",bk:"புக் ஆனது",sd:"விற்றது",
+n:{s1:["Tamil Nadu","Bengaluru region"],from:"from",site:"The site sits on real land, at its true size.",bnd:"Boundary registered",bndP:"{a} acres, aligned with the field bunds and tracks around it.",roads:"Roads at true width",roadsP:"{w}. {rule}",openH:"Open space reserved",plotsH:"{n} plots",plotsP:"{sizes}. Corner plots splayed 3 × 3 m at junctions.",liveH:"Live status",liveP:"Available, booked and sold, kept current from the admin panel.",measH:"Measured, not drawn by eye",measP:"Scale bar, north arrow and coordinates. Tap any plot for its size, price and status."},
+fnote:"AI-generated illustration, not footage of the site",fOpenH:"{a} sq ft of open space",fGateH:"Come and see it",fPlotsP:"Next: the plan at true scale. Tap a plot for its size, price and status."},
+ta:{fnote:"AI உருவாக்கிய மாதிரிக் காட்சி; உண்மையான இடத்தின் படம் அல்ல",fOpenH:"{a} ச.அடி திறந்தவெளி",fGateH:"நேரில் வந்து பாருங்கள்",fPlotsP:"அடுத்து: சரியான அளவில் வரைபடம். அளவு, விலை, நிலை அறிய ஒரு பிளாட்டைத் தொடுங்கள்.",nv1:"லேஅவுட்கள்",nv2:"விதிமுறைகள்",nv3:"ஊர்கள்",nv4:"சரிபார்ப்பு",nv5:"விசிட்",cta:"சைட் விசிட் புக் செய்ய",eyebrow:"தியா கேபிட்டல் · சரிபார்த்த லேஅவுட்கள்",h1:"அங்குலம் வரை அளந்த நிலம்.",hp:"தமிழ்நாடு, பெங்களூருவில் அங்கீகரிக்கப்பட்ட லேஅவுட்கள் — உண்மையான இடத்தில், சரியான அளவில் வரைந்து, நீங்கள் வருவதற்கு முன்பே விதிப்படி சரிபார்த்தவை.",explore:"லேஅவுட்களைப் பாருங்கள்",talk:"தியாவிடம் பேசுங்கள்",skip:"லேஅவுட்டுக்குச் செல்",altL:"உயரம்",plan:"வரைபடம்",model:"மாடல்",scale:"அளவு சோதனை",av:"காலி",bk:"புக் ஆனது",sd:"விற்றது",
 numsH:"பிரசுரத்துக்கு முன் தெரிய வேண்டிய எண்கள்.",compH:"ஒவ்வொரு விதியாகச் சரிபார்த்தது.",townsC:"ஊர்கள்",townsH:"எல்லா ஊருக்கும் ஒரே தரம்.",townsP:"ஒவ்வொரு லேஅவுட்டும் அதன் உண்மையான இடத்தில் வரைந்து, அந்த மாநில விதிப்படி சரிபார்க்கப்படுகிறது. மேலும் ப்ரொமோட்டர்கள் சேர்க்கப்படுகின்றனர்.",
 stdC:"தியா தரம்",stdH:"லேஅவுட் தளத்தில் வருவதற்கு முன் நாங்கள் சரிபார்ப்பவை.",stdP:"பெரிய முடிவுகளுக்கு வார்த்தைகள் அல்ல, ஆதாரம் வேண்டும். ஒவ்வொரு லேஅவுட்டும் 12 அம்சங்களில் சரிபார்க்கப்படுகிறது; ஆவணங்கள் உறுதியான அழைப்புக்குப் பின் பகிரப்படும்.",roomC:"முதலீட்டாளர்கள், டெவலப்பர்களுக்கு",roomH:"Data room அணுகல் கேளுங்கள்.",roomP:"பல பிளாட்கள் அல்லது முழு லேஅவுட் வாங்குகிறீர்களா? NDA-வின் கீழ் மறைக்காத ஆவணங்கள், CAD / GeoJSON வரைபடம், முழு விலைப் பட்டியல்.",fName:"பெயர்",fOrg:"நிறுவனம்",fTicket:"முதலீட்டு அளவு",fIntent:"நோக்கம்",fSend:"WhatsApp-ல் அணுகல் கேளுங்கள்",
 visC:"சைட் விசிட்",visH:"நேரில் பாருங்கள். நாங்கள் அழைத்துச் செல்கிறோம்.",visP:"நாளும் நேரமும் தேர்ந்தெடுங்கள். +91 91598 89998 எண்ணிலிருந்து WhatsApp-ல் உறுதி செய்வோம், பொதுவாக இரண்டு மணி நேரத்துக்குள்.",fBy:"தியா கேபிட்டலின் தயாரிப்பு. தமிழ்நாடு, பெங்களூருவில் சரிபார்த்த லேஅவுட்கள்.",fContact:"தொடர்பு",fLegend:"அனுமதிகள்",fine:"முன்னோட்டப் பதிப்பு. இங்குள்ள லேஅவுட்கள், புல எண்கள், விலைகள், நிலை மாதிரிகள் மட்டுமே; விற்பனை அறிவிப்பு அல்ல. விதி சுருக்கங்கள் திட்டமிடல் உதவி மட்டும், சட்ட ஆலோசனை அல்ல; இறுதி அனுமதி திட்ட அதிகாரியிடம். படங்கள் © Esri, Maxar, Earthstar Geographics.",
@@ -453,8 +471,10 @@ function cam(p){const v=TN();let w,cx=0,cy=0;
   if(p>=.97){w/=st.zoom;cx+=st.pan[0];cy+=st.pan[1]}}
  return{w,cx,cy}}
 function setView(c){const h=c.w*vh/vw;svg.setAttribute("viewBox",`${c.cx-c.w/2} ${c.cy-h/2} ${c.w} ${h}`);curCam=c}
+let mapOn=false;
+function needMap(){if(mapOn)return;mapOn=true;svg.querySelectorAll("image[data-h]").forEach(e=>e.setAttribute("href",e.dataset.h))}
 function renderStage(){const v=TN();
- svg.innerHTML=DEFS+`<g id="imgs">${v.imgs.map(g=>`<image id="${g[0]}" href="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}" preserveAspectRatio="none"/>`).join("")}</g>
+ svg.innerHTML=DEFS+`<g id="imgs">${v.imgs.map(g=>`<image id="${g[0]}" ${mapOn?"href":"data-h"}="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}" preserveAspectRatio="none"/>`).join("")}</g>
  <mask id="outside"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${rectOf(v,0,0,v.cfg.W,v.cfg.H)}" fill="#000" transform="rotate(${v.rot})"/></mask>
  <rect id="dim" x="-4000" y="-4000" width="8000" height="8000" fill="#07090C" opacity="0" mask="url(#outside)"/>
  <g id="pin"><circle id="pin1" fill="#C8A46A"/><circle id="pin2" fill="none" stroke="#C8A46A" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
@@ -466,7 +486,7 @@ function renderStage(){const v=TN();
  lastN=-1}
 const q$=s=>svg.querySelector(s),qa=s=>[...svg.querySelectorAll(s)];
 
-function narrItems(){const v=TN(),N=T[st.lang].n,ta=st.lang==="ta",near=v.near.map(n=>[ta?n[1]:n[0],km(v.ll[0],v.ll[1],n[2],n[3])]);
+function narrItems(v=TN()){const N=T[st.lang].n,ta=st.lang==="ta",near=v.near.map(n=>[ta?n[1]:n[0],km(v.ll[0],v.ll[1],n[2],n[3])]);
  const o=v.A.open,ex=v.A.site-v.A.roads,widths=[...new Set(v.A.roadW.map(r=>r[0]))].sort((a,b)=>a-b);
  const wtxt=widths.map(w=>`${w} ${ta?"அடி":"ft"} (${(w*FT).toFixed(1)} m)`).join(" · ");
  const rule=v.rules==="tn"?(ta?"120 மீக்குக் குறைவான ரோடுக்கு DTCP 7.2 மீ கேட்கிறது.":"DTCP needs 7.2 m for roads under 120 m long."):(ta?"BDA: குறைந்தது 9 மீ, முதன்மை ரோடு 12 மீ.":"BDA: 9 m minimum, main roads 12 m.");
@@ -474,17 +494,17 @@ function narrItems(){const v=TN(),N=T[st.lang].n,ta=st.lang==="ta",near=v.near.m
  const sizes=[...v.A.sizes].sort((a,b)=>a-b).join(", ")+(ta?" சென்ட்":" cents");
  const s1=v.rules==="tn"?N.s1[0]:N.s1[1];
  return[[ta?v.stTa:v.stEn,ta?v.regTa:v.regEn],[`${near[1][0]}, ${near[1][1].toFixed(1)} km`,ta?`அருகிலுள்ள நகரம். ${near[2][0]} ${near[2][1].toFixed(0)} கி.மீ.`:`The nearest town. ${near[2][0]} is ${near[2][1].toFixed(0)} km away.`],[Lname(v),v.concept?t("concept")+".":N.site],[N.bnd,N.bndP.replace("{a}",ac(v.A.site))],[N.roads,N.roadsP.replace("{w}",wtxt).replace("{rule}",rule)],[N.openH,openP],[N.plotsH.replace("{n}",v.A.n),N.plotsP.replace("{sizes}",sizes)],[N.liveH,N.liveP],[N.measH,N.measP]]}
-function narrate(i){if(i===lastN)return;lastN=i;const el=$("narr");el.style.opacity=0;clearTimeout(el._t);el._t=setTimeout(()=>{if(i<0){el.innerHTML="";return}const items=narrItems(),[h,p]=items[i];
+function narrate(i){if(i===lastN)return;lastN=i;const el=$("narr");el.style.opacity=0;clearTimeout(el._t);el._t=setTimeout(()=>{if(i<0){el.innerHTML="";return}const items=narrItems().slice(3);i-=3;const[h,p]=items[i];
  el.innerHTML=`<div class="step">0${i+1} / 0${items.length}</div><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="bar">${items.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>`;el.style.opacity=1},160)}
 function scaleBar(){const pxm=vw/curCam.w*(st.view==="model"?1.18:1);const nice=[2,5,10,20,50,100,200,500,1000,2000];let m=nice.find(n=>n*pxm>=90)||2000;if(m*pxm>200)m=nice[Math.max(0,nice.indexOf(m)-1)];
  $("sb").style.width=(m*pxm).toFixed(0)+"px";$("sbm").textContent=m>=1000?m/1000+" km":m+" m";$("sbf").textContent=Math.round(m/FT).toLocaleString("en-IN")+" ft";
  svg.classList.toggle("nonum",pxm*TN().cfg.seq.find(s=>s.t==="row").w*FT<26)}
 
 function frame(){
+ if(filmFrame())return;
  const p=st.p,v=TN();if(!camAnim)setView(cam(p));
  v.imgs.forEach((g,i)=>{if(i)q$("#"+g[0]).style.opacity=1-sm(g[4]*.7,g[4]*1.15,curCam.w)});
- $("hero").style.opacity=1-sm(.02,.09,p);$("hero").style.pointerEvents=p<.05?"auto":"none";
- $("cue").style.opacity=p<.32?1:0;$("cue").style.pointerEvents=p<.32?"auto":"none";$("ticker").style.opacity=1-sm(.02,.06,p);
+ 
  const alt=curCam.w*.92;$("alt").style.opacity=sm(.03,.07,p)*(1-sm(.31,.36,p));$("altv").textContent=alt>=1000?(alt/1000).toFixed(2)+" km":Math.round(alt)+" m";
  $("pin1").setAttribute("r",curCam.w*.004);$("pin2").setAttribute("r",curCam.w*.012);$("pin").style.opacity=sm(.05,.12,p)*(1-sm(.3,.36,p));
  const b=i=>sm(.34+i*.075,.34+(i+1)*.075,p),B=[0,1,2,3,4,5].map(b);
@@ -498,7 +518,7 @@ function frame(){
  $("north").style.opacity=B[5];$("coord").style.opacity=B[5];$("scale").style.opacity=Math.max(B[5],sm(.03,.07,p)*(1-sm(.31,.34,p)));
  const end=p>.8;$("ctl").style.opacity=sm(.8,.86,p);$("ctl").style.pointerEvents=end?"auto":"none";
  $("zoom").style.opacity=sm(.9,.96,p)*(st.view==="plan"&&!st.scale?1:0);$("zoom").style.pointerEvents=p>.95&&st.view==="plan"&&!st.scale?"auto":"none";
- const ni=p<.02?-1:p<.12?0:p<.22?1:p<.34?2:p<.415?3:p<.49?4:p<.565?5:p<.64?6:p<.715?7:8;narrate(ni);
+ const ni=film.fade<1?-1:p<.415?3:p<.49?4:p<.565?5:p<.64?6:p<.715?7:8;narrate(ni);
  $("narrW").style.opacity=(st.sel!=null||st.scale)&&p>.9?0:1;
  $("plane").style.transform=st.view==="model"?"perspective(1600px) rotateX(52deg) scale(1.18)":"none";
  svg.style.pointerEvents=p>.7?"auto":"none";
@@ -556,10 +576,50 @@ function ghosts(on){const v=TN(),g=q$(".gGhost");if(!on){g.innerHTML="";q$("#gRe
  <rect x="${rx}" y="${ry-.9}" width="4.5" height="1.8" fill="#C8A46A" fill-opacity=".9"/><text x="${rx+2.25}" y="${ry-1.6}" font-size="1.3" text-anchor="middle" fill="#E6D3A8" font-family="JetBrains Mono, monospace">${esc(t("car"))}</text>`;
  const [gx,gy]=v.real;q$("#gReal").innerHTML=`<text x="${gx}" y="${gy}" font-size="${v.Wm>200?10:5}" fill="#E6D3A8" font-family="JetBrains Mono, monospace" text-anchor="middle" style="paint-order:stroke;stroke:#07090C;stroke-width:1.2">${esc(t("real"))}</text>`}
 
+/* ================= scroll film =================
+   Image frames drawn on a canvas and tied to the scroll position (video seeking stutters on phones).
+   Frames load coarse to fine; the nearest loaded one is shown, so it works from the first moment. */
+const FILM=.62,P0=.36,film={to:0,at:0,fade:0,raf:0,set:null,imgs:[],ok:[],last:-1,cap:-1,gen:0};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
+const SETS={d:{n:232,w:1280,h:720},m:{n:155,w:440,h:720}},STILLS=[0,.21,.36,.58,.82,1];
+const fcv=$("fcv"),fctx=fcv.getContext("2d");
+const HOLD=.93; /* the film itself ends here; the rest dissolves into the plan */
+function filmSetup(){const k=innerWidth/innerHeight<.9?"m":"d",S=SETS[k],dpr=Math.min(devicePixelRatio||1,2);
+ const cap=k==="m"?1080:1920,w=Math.min(cap,Math.round(innerWidth*dpr)),h=Math.round(w*innerHeight/innerWidth);
+ if(fcv.width!==w||fcv.height!==h){fcv.width=w;fcv.height=h;fctx.imageSmoothingQuality="high";film.last=-1}
+ if(film.set===k)return;film.set=k;film.imgs=[];film.ok=[];film.last=-1;const gen=++film.gen,q=[],seen=new Set(),add=i=>{if(!seen.has(i)){seen.add(i);q.push(i)}};
+ if(calm)STILLS.forEach(f=>add(Math.round(f*(S.n-1))));else{for(const step of[16,8,4,2,1])for(let i=0;i<S.n;i+=step)add(i);add(S.n-1)}
+ let done=0;const first=Math.min(q.length,Math.ceil(S.n/8));
+ const next=()=>{if(gen!==film.gen)return;const i=q.shift();if(i==null)return;const im=new Image();im.decoding="async";
+  const fin=good=>{if(gen!==film.gen)return;if(good){film.imgs[i]=im;film.ok[i]=1;filmDraw()}if(++done===first)needMap();next()};
+  const src=`film/${k}/${String(i).padStart(3,"0")}.webp`;let tries=0;
+  im.onload=()=>fin(true);im.onerror=()=>{if(++tries<3)setTimeout(()=>{if(gen===film.gen)im.src=src+"?r="+tries},600*tries);else fin(false)};im.src=src};
+ for(let j=0;j<6;j++)next()}
+function filmDraw(){const S=SETS[film.set],want=Math.round(clamp(film.at/HOLD)*(S.n-1));let i=-1;
+ for(let d=0;d<S.n;d++){if(film.ok[want-d]){i=want-d;break}if(film.ok[want+d]){i=want+d;break}}
+ if(i<0||i===film.last)return;film.last=i;const W=fcv.width,H=fcv.height,z=Math.max(W/S.w,H/S.h),w=S.w*z,h=S.h*z;fctx.drawImage(film.imgs[i],(W-w)/2,(H-h)/2,w,h)}
+function filmCaps(){const v=TOWNS[0],n=narrItems(v),A=v.A,osr=A.open.osr||0,name=Lname(v);
+ return[[.15,.27,name,n[2][0],`${n[1][0]}. ${st.lang==="ta"?v.regTa:v.regEn}`],[.31,.45,name,n[4][0],n[4][1]],[.5,.68,name,t("fOpenH").replace("{a}",osr.toLocaleString("en-IN")),n[5][1]],[.73,.85,t("visC"),t("fGateH"),t("visCap")],[.89,.985,name,n[6][0],t("fPlotsP")]]}
+/* returns true while the film fully covers the plan, so the plan is not redrawn for nothing */
+function filmFrame(){const a=film.at,fade=sm(HOLD,1,a);film.fade=fade;filmDraw();
+ $("film").style.opacity=1-fade;$("film").style.visibility=fade<1?"visible":"hidden";$("fnote").style.opacity=1-fade;
+ $("hero").style.opacity=1-sm(.05,.13,a);$("hero").style.pointerEvents=a<.08?"auto":"none";$("hero").style.visibility=a<.13?"visible":"hidden";$("ticker").style.opacity=1-sm(.03,.1,a);
+ $("cue").style.opacity=1-sm(.9,.97,a);$("cue").style.pointerEvents=a<.93?"auto":"none";$("cue").style.visibility=a<.97?"visible":"hidden";
+ const C=filmCaps(),i=C.findIndex(c=>a>=c[0]&&a<=c[1]),el=$("fcap"),key=i<0?-1:i+st.lang;
+ if(i>=0&&film.cap!==key)el.innerHTML=`<p class="cap">${esc(C[i][2])}</p><h2>${esc(C[i][3])}</h2><p>${esc(C[i][4])}</p>`;film.cap=key;
+ el.style.opacity=i<0?0:sm(C[i][0],C[i][0]+.03,a)*(1-sm(C[i][1]-.03,C[i][1],a));
+ const cover=fade===0;$("stage").classList.toggle("filming",cover);
+ if(cover){["alt","north","scale","coord","ctl","zoom","narrW"].forEach(id=>{$(id).style.opacity=0});$("ctl").style.pointerEvents=$("zoom").style.pointerEvents=svg.style.pointerEvents="none"}
+ return cover}
+/* eases the shown frame towards the scroll position, so wheel steps and flicks look continuous */
+function filmKick(){if(film.raf)return;let t0=performance.now();const step=now=>{const dt=Math.min(250,now-t0);t0=now;const d=film.to-film.at;
+  film.at=calm||Math.abs(d)<.0004?film.to:film.at+d*(1-Math.exp(-dt/90));frame();film.raf=film.at!==film.to?requestAnimationFrame(step):0};film.raf=requestAnimationFrame(step)}
+
 /* scroll */
-function onScroll(){const s=$("story"),r=s.getBoundingClientRect(),tot=s.offsetHeight-innerHeight;st.p=clamp(-r.top/tot);frame();reveal()}
+function onScroll(){const s=$("story"),r=s.getBoundingClientRect(),tot=s.offsetHeight-innerHeight;const raw=clamp(-r.top/tot);
+ film.to=clamp(raw/FILM);st.p=raw<FILM?P0:lerp(P0,1,(raw-FILM)/(1-FILM));if(raw>FILM*.5)needMap();filmKick();frame();reveal()}
 addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
-addEventListener("resize",()=>{vw=innerWidth;vh=innerHeight;frame()});
+addEventListener("resize",()=>{vw=innerWidth;vh=innerHeight;filmSetup();onScroll()});
 const toEnd=()=>{const s=$("story");scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight),behavior:"smooth"})};
 $("skip").onclick=toEnd;$("explore").onclick=toEnd;
 function animCam(to,ms=900){const from=curCam,t0=performance.now();camAnim=true;const step=now=>{const k=clamp((now-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -641,7 +701,7 @@ function setLang(l){st.lang=l;document.documentElement.lang=l;$("en").setAttribu
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  const sel=st.sel;st.sel=null;renderStage();renderSections();frame();if(st.scale)ghosts(true);if(sel!=null)openPlot(sel)}
 $("en").onclick=()=>setLang("en");$("ta").onclick=()=>setLang("ta");
-setLang("en");onScroll();
+filmSetup();setLang("en");onScroll();
 </script>
 </body>
 </html>
