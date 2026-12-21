@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@300;400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="film/m/000.webp" type="image/webp" media="(max-aspect-ratio: 9/10)">
-<link rel="preload" as="image" href="film/d/000.webp" type="image/webp" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="film/v2/m/000.webp" type="image/webp" media="(max-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="film/v2/d/000.webp" type="image/webp" media="(min-aspect-ratio: 9/10)">
 <style>
 :root{--ink950:#F7F2E7;--ink900:#FFFCF5;--ink800:#EEE7D8;--line:#DDD3C0;--mist:#59615B;--paper:#1F2B25;--brass:#82612A;--brass2:#C9A861;--av:#2F7A5B;--bk:#B8925A;--sd:#8A9096;--green:#2E5E4A;
 --disp:"Fraunces",Georgia,serif;--ui:"Inter Tight",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(18px,6vw,96px)}
@@ -43,12 +43,12 @@ html[lang=ta] .seg button{font-family:var(--ui);letter-spacing:0}
 .btn.line{background:none;border:1px solid var(--brass);color:var(--brass)}
 
 /* ---------- story stage ---------- */
-#story{height:980vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--ink950)}
+#story{height:1075vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:#22332A}
 #plane{position:absolute;inset:0;z-index:0;transform-origin:50% 58%;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .45s}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #stage>*:not(#plane){z-index:2}#stage>#ctl,#stage>#zoom{z-index:5}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 72% at 50% 52%,transparent 55%,#0E151255 85%,#0E1512aa 100%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1A2821e6,#1A2821b0 20%,transparent 31%),radial-gradient(ellipse 80% 72% at 50% 52%,transparent 60%,#0E151244 88%,#0E151288 100%)}
 .grain{position:absolute;inset:-50%;pointer-events:none;background:url(grain.png);opacity:.03;mix-blend-mode:overlay}
 .hero{position:absolute;left:var(--pad);bottom:clamp(96px,15vh,160px);max-width:680px;pointer-events:none}
 .hero h1{font:300 clamp(42px,6.6vw,96px)/1.02 var(--disp);letter-spacing:-.015em;margin-top:16px}
@@ -79,16 +79,19 @@ html[lang=ta] .narr h2{font-size:23px;line-height:1.4}
 #ctl{position:absolute;right:clamp(18px,4vw,48px);top:104px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:opacity .4s}
 #ctl .seg{background:#0E1512d0}
 .legend{display:flex;gap:14px;padding:9px 12px;background:#0E1512d0;border:1px solid var(--line);font-size:11.5px;color:var(--mist)}
-.legend i{display:inline-block;width:10px;height:10px;margin-inline-end:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;margin-inline-end:7px;vertical-align:-1.5px;border:1px solid #FBF7EC}
+.legend{white-space:nowrap}.legend b{color:var(--paper);font-weight:600}
+.legend .av{background:#A8D5A8}.legend .bk{background:repeating-linear-gradient(45deg,#EBC67E 0 3px,#D9AF63 3px 5px)}.legend .sd{background:#A9A59A}
+.gGround{transition:opacity .6s}.plot{cursor:pointer}.plot .f{transition:filter .2s}@media (hover:hover){.plot:hover .f{filter:brightness(1.08) saturate(1.15)}}
 #zoom{position:absolute;right:clamp(18px,4vw,48px);bottom:70px;display:flex;flex-direction:column;border:1px solid var(--line);background:#0E1512d0;transition:opacity .4s}
 #zoom button{width:38px;height:38px;font:400 18px var(--mono);border-bottom:1px solid var(--line)}#zoom button:last-child{border:0;font-size:14px}
-#map.nonum .num{display:none}
+#map.nonum .num,#map.nosz .sz{display:none}#map.nosz .nn{dominant-baseline:central}
 #tip{position:fixed;z-index:30;pointer-events:none;padding:8px 10px;background:#0E1512ee;border:1px solid var(--line);font:400 11.5px/1.5 var(--mono);white-space:nowrap;opacity:0;transition:opacity .15s}
 #tip b{color:var(--brass);font-weight:500}
 
 /* ---------- scroll film ---------- */
-#stage>#film{position:absolute;inset:0;z-index:1;overflow:hidden;background:#0E1512 url(film/d/000.webp) 50% 50%/cover}
-@media (max-aspect-ratio:9/10){#stage>#film{background-image:url(film/m/000.webp)}}
+#stage>#film{position:absolute;inset:0;z-index:1;overflow:hidden;background:#0E1512 url(film/v2/d/000.webp) 50% 50%/cover}
+@media (max-aspect-ratio:9/10){#stage>#film{background-image:url(film/v2/m/000.webp)}}
 #film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0E1512b8,#0E151240 42%,transparent 62%),linear-gradient(0deg,#0E1512a8,transparent 46%)}
 #fcap{position:absolute;left:var(--pad);bottom:clamp(96px,15vh,160px);max-width:min(560px,82vw);pointer-events:none;opacity:0}
@@ -190,13 +193,14 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 
 @media (max-width:980px){
  nav,header .btn{display:none}.brand{margin-inline-end:auto}
- .narr{top:auto;bottom:150px;right:70px;width:auto}.narr h2{font-size:24px}
+ .narr{top:auto;bottom:164px;right:70px;width:auto}.narr h2{font-size:24px}
  #alt{top:96px;translate:none}#alt b{font-size:30px}
  #north{top:auto;bottom:122px;right:16px;width:44px;height:44px}
  #ctl{top:auto;bottom:16px;right:auto;left:16px;align-items:flex-start}
- .legend{display:none}
+ .legend{order:-1;padding:8px 10px;gap:12px}
  #zoom{bottom:176px;right:16px}
- #scale{bottom:auto;top:66px;left:16px}
+ #scale{bottom:auto;top:84px;left:16px}
+ .vig{background:linear-gradient(0deg,#1A2821 0 37%,#1A2821d9 42%,transparent 46%)}
  #coord,#ticker{display:none}
  #panel{top:auto;height:80vh;width:100vw;border-left:0;border-top:1px solid var(--line);transform:translateY(102%);padding:28px 20px 30px}
  #panel .x{top:20px;right:16px}
@@ -247,7 +251,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
   <div id="ctl">
    <div class="seg" role="group" aria-label="Town" id="townSeg"></div>
    <div class="seg" role="group" aria-label="View"><button id="vPlan" aria-pressed="true" data-t="plan">Plan</button><button id="vModel" aria-pressed="false" data-t="model">Model</button><button id="vScale" aria-pressed="false" data-t="scale">Scale check</button></div>
-   <div class="legend"><span><i style="background:var(--av)"></i><span data-t="av">Available</span></span><span><i style="background:var(--bk);background-image:repeating-linear-gradient(45deg,#0005 0 1px,transparent 1px 3px)"></i><span data-t="bk">Booked</span></span><span><i style="background:var(--sd)"></i><span data-t="sd">Sold</span></span></div>
+   <div class="legend"><span><i class="av"></i><span data-t="av">Available</span> <b id="lg-av"></b></span><span><i class="bk"></i><span data-t="bk">Booked</span> <b id="lg-bk"></b></span><span><i class="sd"></i><span data-t="sd">Sold</span> <b id="lg-sd"></b></span></div>
   </div>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">⟲</button></div>
  </div>
@@ -344,7 +348,7 @@ numsH:"The numbers that matter, before the brochure.",compH:"Checked against the
 stdC:"The Thea standard",stdH:"What we check before a layout goes live.",stdP:"Big decisions need evidence, not adjectives. Every listing is screened on twelve points; the documents behind them are shared after a verified call.",roomC:"For investors and developers",roomH:"Request the data room.",roomP:"Buying a block of plots or a whole layout? Get unblurred documents, the layout drawing in CAD and GeoJSON, and the full price sheet, under NDA.",fName:"Name",fOrg:"Organisation",fTicket:"Ticket size",fIntent:"Intent",fSend:"Request access on WhatsApp",
 visC:"Site visit",visH:"See it in person. We'll take you there.",visP:"Pick a day and a time. We confirm on WhatsApp from +91 91598 89998, usually within two hours.",fBy:"A product of Thea Capital. Verified plotted layouts across Tamil Nadu and Bengaluru.",fContact:"Contact",fLegend:"Approvals",fine:"Preview build. Layouts, survey numbers, prices and plot status shown here are samples for demonstration and are not offers. Compliance summaries are planning aids, not legal advice; final approval rests with the planning authority. Imagery © Esri, Maxar, Earthstar Geographics.",
 plot:"Plot",area:"Area",dims:"Dimensions",facing:"Facing",road:"Road",corner:"Corner",yes:"Yes",no:"No",N:"North",S:"South",perC:"per cent",ind:"Indicative. Final price confirmed on call.",dist:"Distance (straight line)",docs:"Approval plan, patta or khata, EC and survey sketch are shared after a verified call. Seller details stay private.",book:"Book a site visit for this plot",wa:"WhatsApp about this plot",call:"Call +91 91598 89998",
-roadL:"ft road",house:"1,000 sq ft house",car:"Car 4.5 m",real:"Real houses, same scale",acres:"acres",plotsN:"plots",concept:"Concept layout on a sample site",
+roadL:"ft road",gateL:"Entrance",house:"1,000 sq ft house",car:"Car 4.5 m",real:"Real houses, same scale",acres:"acres",plotsN:"plots",concept:"Concept layout on a sample site",
 nAv:"Plots available",nMin:"Smallest plot",nFrom:"Starting price",nRoad:"Widest road",cents:"cents",ft:"ft",
 rulesTn:"DTCP · TNCDBR 2019, Rule 47",rulesKa:"BDA RMP-2015 · Karnataka 2025 layout norms",compTn:"Checked against the Tamil Nadu Combined Development and Building Rules 2019. Final approval rests with DTCP.",compKa:"Checked against BDA and BMRDA layout norms. Final approval rests with the planning authority; DC conversion and K-RERA come first.",
 miniNote:"Hover a rule to see where it applies on the plan.",open:"Open layout",soon:"Onboarding",price:"From",perSq:"/ sq ft",drive:"From",
@@ -359,7 +363,7 @@ numsH:"பிரசுரத்துக்கு முன் தெரிய �
 stdC:"தியா தரம்",stdH:"லேஅவுட் தளத்தில் வருவதற்கு முன் நாங்கள் சரிபார்ப்பவை.",stdP:"பெரிய முடிவுகளுக்கு வார்த்தைகள் அல்ல, ஆதாரம் வேண்டும். ஒவ்வொரு லேஅவுட்டும் 12 அம்சங்களில் சரிபார்க்கப்படுகிறது; ஆவணங்கள் உறுதியான அழைப்புக்குப் பின் பகிரப்படும்.",roomC:"முதலீட்டாளர்கள், டெவலப்பர்களுக்கு",roomH:"Data room அணுகல் கேளுங்கள்.",roomP:"பல பிளாட்கள் அல்லது முழு லேஅவுட் வாங்குகிறீர்களா? NDA-வின் கீழ் மறைக்காத ஆவணங்கள், CAD / GeoJSON வரைபடம், முழு விலைப் பட்டியல்.",fName:"பெயர்",fOrg:"நிறுவனம்",fTicket:"முதலீட்டு அளவு",fIntent:"நோக்கம்",fSend:"WhatsApp-ல் அணுகல் கேளுங்கள்",
 visC:"சைட் விசிட்",visH:"நேரில் பாருங்கள். நாங்கள் அழைத்துச் செல்கிறோம்.",visP:"நாளும் நேரமும் தேர்ந்தெடுங்கள். +91 91598 89998 எண்ணிலிருந்து WhatsApp-ல் உறுதி செய்வோம், பொதுவாக இரண்டு மணி நேரத்துக்குள்.",fBy:"தியா கேபிட்டலின் தயாரிப்பு. தமிழ்நாடு, பெங்களூருவில் சரிபார்த்த லேஅவுட்கள்.",fContact:"தொடர்பு",fLegend:"அனுமதிகள்",fine:"முன்னோட்டப் பதிப்பு. இங்குள்ள லேஅவுட்கள், புல எண்கள், விலைகள், நிலை மாதிரிகள் மட்டுமே; விற்பனை அறிவிப்பு அல்ல. விதி சுருக்கங்கள் திட்டமிடல் உதவி மட்டும், சட்ட ஆலோசனை அல்ல; இறுதி அனுமதி திட்ட அதிகாரியிடம். படங்கள் © Esri, Maxar, Earthstar Geographics.",
 plot:"பிளாட்",area:"பரப்பு",dims:"அளவுகள்",facing:"திசை",road:"ரோடு",corner:"மூலை",yes:"ஆம்",no:"இல்லை",N:"வடக்கு",S:"தெற்கு",perC:"ஒரு சென்ட்",ind:"தோராய விலை. இறுதி விலை அழைப்பில் உறுதி செய்யப்படும்.",dist:"தூரம் (நேர்கோடு)",docs:"அனுமதி வரைபடம், பட்டா / கட்டா, EC, சர்வே வரைபடம் — உறுதியான அழைப்புக்குப் பின் பகிரப்படும். விற்பவர் விவரம் ரகசியம்.",book:"இந்த பிளாட்டுக்கு சைட் விசிட் புக் செய்ய",wa:"இந்த பிளாட் பற்றி WhatsApp",call:"அழைக்க +91 91598 89998",
-roadL:"அடி ரோடு",house:"1,000 ச.அடி வீடு",car:"கார் 4.5 மீ",real:"உண்மையான வீடுகள், அதே அளவில்",acres:"ஏக்கர்",plotsN:"பிளாட்கள்",concept:"மாதிரி இடத்தில் கருத்து லேஅவுட்",
+roadL:"அடி ரோடு",gateL:"நுழைவாயில்",house:"1,000 ச.அடி வீடு",car:"கார் 4.5 மீ",real:"உண்மையான வீடுகள், அதே அளவில்",acres:"ஏக்கர்",plotsN:"பிளாட்கள்",concept:"மாதிரி இடத்தில் கருத்து லேஅவுட்",
 nAv:"காலி பிளாட்கள்",nMin:"சிறிய பிளாட்",nFrom:"தொடக்க விலை",nRoad:"அகலமான ரோடு",cents:"சென்ட்",ft:"அடி",
 rulesTn:"DTCP · TNCDBR 2019, விதி 47",rulesKa:"BDA RMP-2015 · கர்நாடகா 2025 லேஅவுட் விதிகள்",compTn:"தமிழ்நாடு ஒருங்கிணைந்த வளர்ச்சி, கட்டட விதிகள் 2019-ன்படி சரிபார்த்தது. இறுதி அனுமதி DTCP-யிடம்.",compKa:"BDA, BMRDA லேஅவுட் விதிகளின்படி சரிபார்த்தது. இறுதி அனுமதி திட்ட அதிகாரியிடம்; முதலில் DC conversion, K-RERA.",
 miniNote:"ஒரு விதியின் மேல் வைத்தால் வரைபடத்தில் அது எங்கே என்று தெரியும்.",open:"லேஅவுட்டைத் திற",soon:"விரைவில்",price:"தொடக்கம்",perSq:"/ ச.அடி",drive:"",
@@ -439,35 +443,57 @@ const svg=$("map");
 const polyOf=(v,P)=>"M"+P.map(p=>v.M(p[0],p[1]).map(n=>n.toFixed(3)).join(" ")).join("L")+"Z";
 const rectOf=(v,x,y,w,h)=>polyOf(v,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
 const DEFS=`<defs>
- <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.6" stroke="#7FA8A1" stroke-width=".22" stroke-opacity=".75"/></pattern>
- <pattern id="xhatch" width="1.4" height="1.4" patternUnits="userSpaceOnUse"><path d="M0 0L1.4 1.4M1.4 0L0 1.4" stroke="#A7B0BA" stroke-width=".16"/></pattern>
- <pattern id="dots" width="1.4" height="1.4" patternUnits="userSpaceOnUse"><circle cx=".7" cy=".7" r=".22" fill="#C8A46A"/></pattern>
- <pattern id="bkh" width="1.1" height="1.1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.1" height="1.1" fill="#B8925A" fill-opacity=".36"/><line x1="0" y1="0" x2="0" y2="1.1" stroke="#07090C" stroke-width=".16" stroke-opacity=".55"/></pattern>
+ <pattern id="furrow" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 1.6H3.2" stroke="#fff" stroke-opacity=".035" stroke-width=".7"/></pattern>
+ <pattern id="bkh" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="1.5" fill="#EBC67E"/><path d="M0 0V1.5" stroke="#C8994A" stroke-width=".38" stroke-opacity=".55"/></pattern>
+ <g id="tr"><circle cx=".35" cy=".45" r="1.02" fill="#0B130E" fill-opacity=".34"/><circle r="1" fill="#3F7046"/><circle cx="-.22" cy="-.24" r=".66" fill="#578C58"/><circle cx="-.36" cy="-.4" r=".32" fill="#77AA70"/></g>
 </defs>`;
+const FILLS={av:"#A8D5A8",bk:"url(#bkh)",sd:"#A9A59A"},SIDES={av:"#648F66",bk:"#A67F3D",sd:"#747068"};
+const tree=(x,y,r)=>`<use href="#tr" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${r.toFixed(2)})"/>`;
+/* farmland around the site, drawn in the same style as the plan */
+function groundSVG(v){let sd=v.seed*97+5;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,W=v.Wm,H=v.Hm,U=W/100,gate=v.cfg.vroads[0],gx=v.M(gate.x+gate.w/2,0)[0],gw=gate.w*FT;
+ let h=`<rect x="-6000" y="-6000" width="12000" height="12000" fill="#22332A"/>`;
+ for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){const w=64*U,d=52*U,x=i*w+(j&1?18*U:0)-14*U,y=j*d-9*U;h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect width="${(w-2.4*U).toFixed(1)}" height="${(d-2.4*U).toFixed(1)}" rx="${1.6*U}" fill="${["#283C30","#2B4032","#25382D","#2F4433"][Math.floor(R()*4)]}"/><rect width="${(w-2.4*U).toFixed(1)}" height="${(d-2.4*U).toFixed(1)}" fill="url(#furrow)" ${R()<.5?"":`opacity=".5"`}/></g>`}
+ const [,by]=v.M(0,v.cfg.H);h+=`<rect x="${gx-gw/2-.9}" y="${by}" width="${gw+1.8}" height="${H*3}" fill="#8E8A78"/><rect x="${gx-gw/2+.4}" y="${by}" width="${gw-.8}" height="${H*3}" fill="#4E5453"/><path d="M${gx} ${by+3}V${by+H*3}" stroke="#F4EFE2" stroke-opacity=".7" stroke-width=".2" stroke-dasharray="2.4 2"/>`;
+ const T=[];for(let i=0;i<150;i++){const x=(R()-.5)*W*3.6,y=(R()-.5)*H*4.4,r=(1.5+R()*1.9)*Math.sqrt(U);if(Math.abs(x)<W/2+7&&Math.abs(y)<H/2+7||y>0&&Math.abs(x-gx)<gw/2+5)continue;T.push([x,y,r]);if(R()<.45)T.push([x+r*1.5,y+r*.6,r*.75])}
+ return h+T.sort((a,b)=>a[1]-b[1]).map(q=>tree(...q)).join("")}
+function openSVG(v,o,mini){const [x,y]=v.M(o.x,o.y),w=o.w*FT,d=o.h*FT,green=o.k==="osr"||o.k==="park"||o.k==="buf";
+ let h=`<path d="${rectOf(v,o.x,o.y,o.w,o.h)}" fill="${green?"#7FAE72":o.k==="util"?"#C9C4B6":"#DCCDA6"}" stroke="#FBF7EC" stroke-width=".3"/>`;
+ if(green&&w>12&&d>6){const n=Math.max(2,Math.round(w/18)),st_=w/n,a=Math.min(d*.2,7);let P=`M${x} ${y+d/2}`;for(let i=0;i<n;i++)P+=`q${st_/2} ${i%2?a*2:-a*2} ${st_} 0`;
+  h+=`<path d="${P}" fill="none" stroke="#EFE5CB" stroke-width="${Math.min(1.5,d*.13)}"/>`;
+  if(!mini)for(let i=0;i<n;i++){const cx=x+st_*(i+.5),up=i%2?-1:1;h+=tree(cx-st_*.16,y+d/2+up*d*.27,Math.min(1.7,d*.13))+tree(cx+st_*.12,y+d/2+up*d*.33,Math.min(1.25,d*.1))}}
+ else if(!green&&!mini){const b=Math.min(w,d)*.42;h+=`<rect x="${x+w/2-b/2+.4}" y="${y+d/2-b/2+.5}" width="${b}" height="${b}" fill="#0B130E" fill-opacity=".25"/><rect x="${x+w/2-b/2}" y="${y+d/2-b/2}" width="${b}" height="${b}" fill="#F7F0DF"/>`}
+ return h}
 function layoutSVG(v,mini){
- const L=st.lang,fam=L==="ta"?"Noto Sans Tamil":"Inter Tight",big=v.Wm>200;
- const fs=big?2.1:2.4;
+ const L=st.lang,fam=L==="ta"?"Noto Sans Tamil":"Inter Tight",big=v.Wm>200,W=v.cfg.W,H=v.cfg.H,K=4,nf=isM()?3.5:2.8,sans=`font-family="Inter Tight, Noto Sans Tamil, sans-serif"`;
+ const vr=v.cfg.vroads,touch=x=>vr.some(r=>r.x===x||r.x+r.w===x),pad=mini?0:5;
  let h=`<g class="lay" transform="rotate(${v.rot})">`;
- h+=`<g class="gRoads" data-k="road">${v.roads.map(r=>`<path d="${rectOf(v,r.x,r.y,r.w,r.h)}" fill="#0D1117" fill-opacity="${mini?1:.86}"/>`+(r.vert?"":`<line x1="${v.M(r.x,0)[0]}" y1="${v.M(0,r.y+r.h/2)[1]}" x2="${v.M(r.x+r.w,0)[0]}" y2="${v.M(0,r.y+r.h/2)[1]}" stroke="#ECE8DF" stroke-opacity=".35" stroke-dasharray="1.6 1.6" stroke-width=".12"/>`)).join("")}
-  ${v.roads.filter(r=>r.vert||r.w*FT>40).map(r=>{const [cx,cy]=v.M(r.x+r.w/2,r.y+r.h/2);return`<text x="${cx}" y="${cy}" dy=".55" font-size="${Math.min(1.7,r.d*FT/5.5)}" fill="#ECE8DF" fill-opacity=".8" text-anchor="middle" font-family="JetBrains Mono, monospace" ${r.vert?`transform="rotate(-90 ${cx} ${cy})"`:""}>${r.d} ${esc(t("roadL"))} · ${(r.d*FT).toFixed(2)} m</text>`}).join("")}</g>`;
- h+=`<g class="gOpen">${v.opens.map(o=>{const [cx,cy]=v.M(o.x+o.w/2,o.y+o.h/2),K=KIND[o.k];return`<g data-k="${o.k}"><path d="${rectOf(v,o.x,o.y,o.w,o.h)}" fill="url(#${K[2]})" stroke="#7FA8A1" stroke-opacity=".6" stroke-width=".8" vector-effect="non-scaling-stroke"/>`+(o.w*FT>14&&o.h*FT>8?`<text x="${cx}" y="${cy}" dy=".6" text-anchor="middle" font-size="${Math.min(big?4:2.2,o.w*FT/9)}" fill="#ECE8DF" font-family="${fam}, sans-serif" font-weight="500" style="paint-order:stroke;stroke:#07090C;stroke-width:.4">${esc(L==="ta"?K[1]:K[0])}</text>`:"")+`</g>`}).join("")}</g>`;
- if(!mini)h+=`<g class="gSide">${v.plots.map(q=>`<path d="${polyOf(v,q.P)}" transform="translate(0 ${q.status==="sd"?.25:.9})" fill="${q.status==="av"?"#3c5552":q.status==="bk"?"#5b4930":"#2b3037"}"/>`).join("")}</g>`;
- h+=`<g class="gPlots" data-k="plot">${v.plots.map((q,i)=>{const [cx,cy]=v.M(q.x+q.w/2,q.y+q.d/2);return`<g class="plot${q.corner?" cnr":""}" data-i="${i}"><path class="f" d="${polyOf(v,q.P)}" fill="${q.status==="av"?"#7FA8A1":q.status==="bk"?"url(#bkh)":"#4A515B"}" fill-opacity="${q.status==="av"?.3:q.status==="bk"?1:.55}"/><path class="o" d="${polyOf(v,q.P)}" fill="none" stroke="#ECE8DF" stroke-opacity=".85" stroke-width="${big?.1:.14}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${mini?0:1}"/>${mini?"":`<text class="num" x="${cx}" y="${cy}" dy=".7" text-anchor="middle" font-size="${Math.min(fs,q.w*FT/4.2)}" fill="#ECE8DF" font-family="JetBrains Mono, monospace" pointer-events="none">${q.n}</text>`}</g>`}).join("")}</g>`;
- const bnd=rectOf(v,0,0,v.cfg.W,v.cfg.H);
- if(!mini)h+=`<path class="bndD" d="${bnd}" fill="none" stroke="#C8A46A" stroke-width="${big?.5:.22}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
- h+=`<path class="bndP" data-k="bnd" d="${bnd}" fill="none" stroke="#C8A46A" stroke-width="1.1" vector-effect="non-scaling-stroke" stroke-dasharray="8 4" opacity="${mini?1:0}"/>`;
- if(!mini)h+=`<g class="bm">${[[0,0],[v.cfg.W,0],[v.cfg.W,v.cfg.H],[0,v.cfg.H]].map(p=>{const [x,y]=v.M(...p),s=big?3:1.5;return`<path d="M${x} ${y-s}L${x+s*.9} ${y+s*.6}L${x-s*.9} ${y+s*.6}Z" fill="none" stroke="#C8A46A" stroke-width="1" vector-effect="non-scaling-stroke"/>`}).join("")}</g><g class="gDim" pointer-events="none"></g><g class="gGhost" pointer-events="none"></g>`;
+ if(!mini)h+=`<g class="gGround" pointer-events="none">${groundSVG(v)}</g>`;
+ h+=`<g class="gBase" pointer-events="none">${mini?"":`<path d="${rectOf(v,-pad+3,-pad+5,W+pad*2,H+pad*2)}" fill="#0B130E" fill-opacity=".38"/>`}<path d="${rectOf(v,-pad,-pad,W+pad*2,H+pad*2)}" fill="#D3C29C"/></g>`;
+ h+=`<g class="gRoads" data-k="road">${v.roads.map(r=>`<path d="${rectOf(v,r.x,r.y,r.w,r.h)}" fill="#E9E1CE"/>`).join("")}${v.roads.map(r=>{
+   const a=r.vert?[r.x+K,r.y,r.w-2*K,r.h]:[r.x-(touch(r.x)&&r.x>0?K+.5:0),r.y+K,r.w+(touch(r.x)&&r.x>0?K+.5:0)+(touch(r.x+r.w)&&r.x+r.w<W?K+.5:0),r.h-2*K],[x0,y0]=v.M(r.x,r.y),[x1,y1]=v.M(r.x+r.w,r.y+r.h);
+   return`<path d="${rectOf(v,...a)}" fill="#535958"/><path d="${r.vert?`M${(x0+x1)/2} ${y0}V${y1}`:`M${x0+1.5} ${(y0+y1)/2}H${x1}`}" stroke="#F4EFE2" stroke-opacity=".75" stroke-width=".2" stroke-dasharray="2.4 2"/>`}).join("")}
+  ${v.roads.filter(r=>r.vert||r.w*FT>40).map(r=>{const [cx,cy]=v.M(r.x+r.w/2,r.y+r.h/2),f=Math.min(isM()&&!big?2.7:2.1,r.d*FT/3.6);return`<text x="${cx}" y="${cy}" dy=".35em" font-size="${f}" fill="#FBF7EC" font-weight="600" text-anchor="middle" ${sans} style="paint-order:stroke;stroke:#535958;stroke-width:1.5;stroke-linejoin:round" ${r.vert?`transform="rotate(-90 ${cx} ${cy})"`:""}>${r.d} ${esc(t("roadL"))} · ${(r.d*FT).toFixed(2)} m</text>`}).join("")}</g>`;
+ h+=`<g class="gOpen">${v.opens.map(o=>{const [cx,cy]=v.M(o.x+o.w/2,o.y+o.h/2),N=KIND[o.k];return`<g data-k="${o.k}">${openSVG(v,o,mini)}`+(o.w*FT>14&&o.h*FT>8?`<text x="${cx}" y="${cy}" dy=".35em" text-anchor="middle" font-size="${Math.min(big?5:isM()?3.4:2.7,o.w*FT/9)}" fill="#fff" font-family="${fam}, sans-serif" font-weight="600" style="paint-order:stroke;stroke:#2F5A3B;stroke-width:${big?1.5:1};stroke-linejoin:round">${esc(L==="ta"?N[1]:N[0])}</text>`:"")+`</g>`}).join("")}</g>`;
+ if(!mini)h+=`<g class="gSide">${v.plots.map(q=>`<path d="${polyOf(v,q.P)}" transform="translate(0 ${q.status==="sd"?.3:1.2})" fill="${SIDES[q.status]}"/>`).join("")}</g>`;
+ h+=`<g class="gPlots" data-k="plot">${v.plots.map((q,i)=>{const [cx,cy]=v.M(q.x+q.w/2,q.y+q.d/2),d=polyOf(v,q.P);return`<g class="plot${q.corner?" cnr":""}" data-i="${i}"><path class="f" d="${d}" fill="${FILLS[q.status]}"/><path class="o" d="${d}" fill="none" stroke="#FBF7EC" stroke-width="${mini?.3:.42}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${mini?0:1}"/>${mini?"":`<g class="num" pointer-events="none" text-anchor="middle" fill="#1C2A22" ${sans}><text class="nn" x="${cx}" y="${cy}" font-size="${nf}" font-weight="600">${q.n}</text><text class="sz" x="${cx}" y="${cy+2.5}" font-size="1.42" fill-opacity=".78">${q.area.toLocaleString("en-IN")} ft²</text></g>`}</g>`}).join("")}</g>`;
+ const bnd=rectOf(v,0,0,W,H);
+ if(!mini)h+=`<path class="bndD" d="${bnd}" fill="none" stroke="#FBF7EC" stroke-width="${big?1.2:.6}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+ h+=mini?`<path class="bndP" data-k="bnd" d="${bnd}" fill="none" stroke="#C8A46A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`:`<path class="bndP" data-k="bnd" d="${bnd}" fill="none" stroke="#FBF7EC" stroke-width="${big?1.2:.6}" opacity="0"/>`;
+ if(!mini){const g=vr[0],[gx0,gy]=v.M(g.x,H),gw=g.w*FT,s=big?2:1,gf=big?5:isM()?3.2:2.5;let T="";
+  v.roads.filter(r=>!r.vert).forEach(r=>{for(let x=r.x+30;x<r.x+r.w-8;x+=60)[2,r.h-2].forEach(o=>{const [a,b]=v.M(x,r.y+o);T+=tree(a,b,.95)})});
+  h+=`<g class="gDeco" pointer-events="none">${T}<g><rect x="${gx0-s}" y="${gy-1.1*s+.7}" width="${gw+2*s}" height="${2*s}" fill="#0B130E" fill-opacity=".4"/><rect x="${gx0-s*.6}" y="${gy-s*.6}" width="${gw+1.2*s}" height="${1.1*s}" fill="#FBF7EC"/><path d="M${gx0+1} ${gy-.05*s}H${gx0+gw-1}" stroke="#B08B4C" stroke-width="${.28*s}"/><rect x="${gx0-1.3*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/><rect x="${gx0+gw-.7*s}" y="${gy-1.4*s}" width="${2*s}" height="${2.8*s}" fill="#D9B982"/></g>
+   <text x="${gx0+gw+2.6*s}" y="${gy+gf*1.75}" font-size="${gf}" fill="#FBF7EC" font-weight="600" ${sans} style="paint-order:stroke;stroke:#22332A;stroke-width:.9">${esc(t("gateL"))}</text></g><g class="gDim" pointer-events="none"></g><g class="gGhost" pointer-events="none"></g>`}
  return h+`</g>`}
 
 /* ================= story stage ================= */
 let vw=innerWidth,vh=innerHeight,curCam=null,camAnim=null,lastN=-1;
 const isM=()=>vw<980;
-function fitW(v){const aspect=vw/vh,bw=v.Wm,bh=v.Hm;return isM()?Math.max(bw*1.18,bh*1.5*aspect):Math.max(bw*1.75,bh*1.95*aspect)}
+function fitW(v){const aspect=vw/vh,bw=v.Wm,bh=v.Hm;return isM()?Math.max(bw*1.13,bh*1.75*aspect):Math.max(bw*1.75,bh*1.64*aspect)}
 function cw0(v){const g=v.imgs[0],aspect=vw/vh,hx=Math.min(-g[1],g[1]+g[3]),hy=Math.min(-g[2],g[2]+g[3]);return Math.min(3300,2*hx*.97,2*hy*aspect*.97)}
 function cam(p){const v=TN();let w,cx=0,cy=0;
  if(st.scale&&p>=.97){w=isM()?Math.max(240,v.Wm*2.4):Math.max(420,v.Wm*3.2);cy=v.Hm*-.3}
  else{const k=sm(0,.33,p),fw=fitW(v);w=Math.exp(lerp(Math.log(cw0(v)),Math.log(fw),k));
-  if(!isM())cx=lerp(0,-fw*.07,sm(.33,.5,p));else cy=lerp(0,fw*.06*vh/vw,sm(.33,.5,p));
+  if(!isM())cx=lerp(0,-fw*.045,sm(.33,.5,p));else cy=lerp(0,fw*.137*vh/vw,sm(.33,.5,p));
   if(p>=.97){w/=st.zoom;cx+=st.pan[0];cy+=st.pan[1]}}
  return{w,cx,cy}}
 function setView(c){const h=c.w*vh/vw;svg.setAttribute("viewBox",`${c.cx-c.w/2} ${c.cy-h/2} ${c.w} ${h}`);curCam=c}
@@ -477,11 +503,12 @@ function renderStage(){const v=TN();
  svg.innerHTML=DEFS+`<g id="imgs">${v.imgs.map(g=>`<image id="${g[0]}" ${mapOn?"href":"data-h"}="${g[0]}.jpg" x="${g[1]}" y="${g[2]}" width="${g[3]}" height="${g[3]}" preserveAspectRatio="none"/>`).join("")}</g>
  <mask id="outside"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${rectOf(v,0,0,v.cfg.W,v.cfg.H)}" fill="#000" transform="rotate(${v.rot})"/></mask>
  <rect id="dim" x="-4000" y="-4000" width="8000" height="8000" fill="#07090C" opacity="0" mask="url(#outside)"/>
- <g id="pin"><circle id="pin1" fill="#C8A46A"/><circle id="pin2" fill="none" stroke="#C8A46A" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
+ <g id="pin" display="none"><circle id="pin1" fill="#C8A46A"/><circle id="pin2" fill="none" stroke="#C8A46A" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/></g>
  ${layoutSVG(v,false)}<g id="gReal" pointer-events="none"></g>`;
  bindPlots();$("cll").textContent=`${v.ll[0].toFixed(6)}° N · ${v.ll[1].toFixed(6)}° E`;$("csno").textContent=`S.F. No. ${v.sno} (sample)`;
  $("townSeg").innerHTML=TOWNS.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===st.town}">${esc(Lname(x))}</button>`).join("");
  $("townSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>switchTown(+b.dataset.i,true));
+ for(const k of["av","bk","sd"])$("lg-"+k).textContent=v.plots.filter(q=>q.status===k).length;
  $("ticker").textContent=`${v.ll[0].toFixed(4)}° N · ${v.ll[1].toFixed(4)}° E — ${TOWNS.length} ${st.lang==="ta"?"லேஅவுட்கள்":"live layouts"} · ${TOWNS.reduce((a,x)=>a+x.A.n,0)} ${t("plotsN")}`;
  lastN=-1}
 const q$=s=>svg.querySelector(s),qa=s=>[...svg.querySelectorAll(s)];
@@ -498,7 +525,7 @@ function narrate(i){if(i===lastN)return;lastN=i;const el=$("narr");el.style.opac
  el.innerHTML=`<div class="step">0${i+1} / 0${items.length}</div><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="bar">${items.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>`;el.style.opacity=1},160)}
 function scaleBar(){const pxm=vw/curCam.w*(st.view==="model"?1.18:1);const nice=[2,5,10,20,50,100,200,500,1000,2000];let m=nice.find(n=>n*pxm>=90)||2000;if(m*pxm>200)m=nice[Math.max(0,nice.indexOf(m)-1)];
  $("sb").style.width=(m*pxm).toFixed(0)+"px";$("sbm").textContent=m>=1000?m/1000+" km":m+" m";$("sbf").textContent=Math.round(m/FT).toLocaleString("en-IN")+" ft";
- svg.classList.toggle("nonum",pxm*TN().cfg.seq.find(s=>s.t==="row").w*FT<26)}
+ svg.classList.toggle("nonum",pxm*TN().cfg.seq.find(s=>s.t==="row").w*FT<24);svg.classList.toggle("nosz",pxm*1.42<7.5)}
 
 function frame(){
  if(filmFrame())return;
@@ -509,11 +536,11 @@ function frame(){
  $("pin1").setAttribute("r",curCam.w*.004);$("pin2").setAttribute("r",curCam.w*.012);$("pin").style.opacity=sm(.05,.12,p)*(1-sm(.3,.36,p));
  const b=i=>sm(.34+i*.075,.34+(i+1)*.075,p),B=[0,1,2,3,4,5].map(b);
  const bd=q$(".bndD");bd.setAttribute("stroke-dashoffset",(1-B[0]).toFixed(3));bd.style.opacity=B[0]>0?1-sm(.5,1,B[1]):0;q$(".bndP").setAttribute("opacity",B[0]>=1?1:0);
- q$(".bm").style.opacity=B[0];q$("#dim").setAttribute("opacity",(.5*B[0]).toFixed(3));
+ q$(".gBase").style.opacity=q$(".gGround").style.opacity=1;if(st.scale&&p>=.97)q$(".gGround").style.opacity=0;q$("#dim").setAttribute("opacity",st.scale?.35:0);q$(".gDeco").style.opacity=B[4];
  const gr=q$(".gRoads");gr.style.opacity=B[1];gr.style.transformBox="fill-box";gr.style.transformOrigin="center";gr.style.transform=`scaleY(${(.4+.6*B[1]).toFixed(3)})`;
  q$(".gOpen").style.opacity=B[2];
  const els=qa(".plot"),N=els.length;
- els.forEach((g,i)=>{const k=clamp(B[3]*1.6-i/N*.6),o=g.firstChild.nextSibling;o.setAttribute("stroke-dashoffset",(1-k).toFixed(3));o.style.opacity=k>0?1:0;const nm=g.lastChild;if(nm.tagName==="text")nm.style.opacity=sm(.6,1,k);g.firstChild.style.opacity=clamp(B[4]*1.5-i/N*.5)});
+ els.forEach((g,i)=>{const k=clamp(B[3]*1.6-i/N*.6),o=g.firstChild.nextSibling;o.setAttribute("stroke-dashoffset",(1-k).toFixed(3));o.style.opacity=k>0?1:0;const nm=g.lastChild;if(nm!==o)nm.style.opacity=sm(.6,1,k);g.firstChild.style.opacity=clamp(B[4]*1.5-i/N*.5)});
  q$(".gSide").style.opacity=st.view==="model"?B[4]:0;
  $("north").style.opacity=B[5];$("coord").style.opacity=B[5];$("scale").style.opacity=Math.max(B[5],sm(.03,.07,p)*(1-sm(.31,.34,p)));
  const end=p>.8;$("ctl").style.opacity=sm(.8,.86,p);$("ctl").style.pointerEvents=end?"auto":"none";
@@ -527,12 +554,12 @@ function frame(){
 /* interaction */
 const tip=$("tip");let hovI=null;
 function dimFor(v,q){const M=v.M,[x0,y0]=M(q.x,q.y),[x1,y1]=M(q.x+q.w,q.y+q.d),big=v.Wm>200,o=big?2.4:1.8,tk=.6,fs=big?1.7:1.45,lab=f=>`${f}'-0" · ${(f*FT).toFixed(2)} m`;
- const ls=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#C8A46A" stroke-width=".9" vector-effect="non-scaling-stroke"/>`;
+ const ls=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#14211A" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
  const yb=q.face==="N"?y1:y0,yT=q.face==="N"?y1+o:y0-o,xR=x1+o;
- return`<path d="${polyOf(v,q.P)}" fill="none" stroke="#C8A46A" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`+ls(x0,yT,x1,yT)+ls(x0,yb,x0,yT)+ls(x1,yb,x1,yT)+ls(x0-tk,yT+tk,x0+tk,yT-tk)+ls(x1-tk,yT+tk,x1+tk,yT-tk)+
- `<text x="${(x0+x1)/2}" y="${yT+(q.face==="N"?fs*1.5:-fs*.55)}" text-anchor="middle" font-size="${fs}" fill="#E6D3A8" font-family="JetBrains Mono, monospace" style="paint-order:stroke;stroke:#07090C;stroke-width:.5">${lab(q.w)}</text>`+
+ return`<path d="${polyOf(v,q.P)}" fill="none" stroke="#14211A" stroke-width="2.6" vector-effect="non-scaling-stroke"/>`+ls(x0,yT,x1,yT)+ls(x0,yb,x0,yT)+ls(x1,yb,x1,yT)+ls(x0-tk,yT+tk,x0+tk,yT-tk)+ls(x1-tk,yT+tk,x1+tk,yT-tk)+
+ `<text x="${(x0+x1)/2}" y="${yT+(q.face==="N"?fs*1.5:-fs*.55)}" text-anchor="middle" font-size="${fs}" fill="#14211A" font-weight="600" font-family="JetBrains Mono, monospace" style="paint-order:stroke;stroke:#FBF7EC;stroke-width:.8;stroke-linejoin:round">${lab(q.w)}</text>`+
  ls(xR,y0,xR,y1)+ls(x1,y0,xR,y0)+ls(x1,y1,xR,y1)+ls(xR-tk,y0+tk,xR+tk,y0-tk)+ls(xR-tk,y1+tk,xR+tk,y1-tk)+
- `<text x="${xR+fs*.6}" y="${(y0+y1)/2}" font-size="${fs}" fill="#E6D3A8" font-family="JetBrains Mono, monospace" transform="rotate(90 ${xR+fs*.6} ${(y0+y1)/2})" text-anchor="middle" style="paint-order:stroke;stroke:#07090C;stroke-width:.5">${lab(q.d)}</text>`}
+ `<text x="${xR+fs*.6}" y="${(y0+y1)/2}" font-size="${fs}" fill="#14211A" font-weight="600" font-family="JetBrains Mono, monospace" transform="rotate(90 ${xR+fs*.6} ${(y0+y1)/2})" text-anchor="middle" style="paint-order:stroke;stroke:#FBF7EC;stroke-width:.8;stroke-linejoin:round">${lab(q.d)}</text>`}
 function showDims(){const v=TN(),i=st.sel??hovI;q$(".gDim").innerHTML=i==null?"":dimFor(v,v.plots[i]);qa(".plot").forEach((g,j)=>g.style.opacity=st.sel!=null&&j!==st.sel?.5:1)}
 function bindPlots(){qa(".plot").forEach(g=>{const i=+g.dataset.i;
  g.addEventListener("pointerenter",e=>{if(st.p<.7)return;hovI=i;showDims();const q=TN().plots[i];if(e.pointerType==="mouse"){tip.innerHTML=`<b>${esc(t("plot"))} ${q.n}</b> · ${q.area.toLocaleString("en-IN")} sq ft · ${cents(q.area)} ${esc(t("cents"))} · ${esc(t(q.face))}<br>${q.w}' × ${q.d}' · ${q.status==="sd"?esc(t("sd")):inr(q.price)}`;tip.style.opacity=1}});
@@ -572,16 +599,16 @@ $("zin").onclick=()=>zoomBy(1.5);$("zout").onclick=()=>zoomBy(1/1.5);$("zre").on
 function ghosts(on){const v=TN(),g=q$(".gGhost");if(!on){g.innerHTML="";q$("#gReal").innerHTML="";return}
  const q=v.plots.find(q=>q.w*q.d>=1500&&q.d>=45)||v.plots[2];const [x0,y0]=v.M(q.x+(q.w-25)/2,q.y+(q.d-40)/2);const hw=25*FT,hd=40*FT;
  const rd=v.roads.find(r=>!r.vert);const [rx,ry]=v.M(rd.x+rd.w*.45,rd.y+rd.h*.3);
- g.innerHTML=`<rect x="${x0}" y="${y0}" width="${hw}" height="${hd}" fill="#ECE8DF" fill-opacity=".14" stroke="#ECE8DF" stroke-dasharray="1 .7" stroke-width=".9" vector-effect="non-scaling-stroke"/><text x="${x0+hw/2}" y="${y0+hd/2}" font-size="1.3" text-anchor="middle" fill="#ECE8DF" font-family="JetBrains Mono, monospace" transform="rotate(-90 ${x0+hw/2} ${y0+hd/2})">${esc(t("house"))}</text>
+ g.innerHTML=`<rect x="${x0}" y="${y0}" width="${hw}" height="${hd}" fill="#14211A" fill-opacity=".14" stroke="#14211A" stroke-dasharray="1 .7" stroke-width="1.2" vector-effect="non-scaling-stroke"/><text x="${x0+hw/2}" y="${y0+hd/2}" font-size="1.3" text-anchor="middle" fill="#14211A" font-family="JetBrains Mono, monospace" transform="rotate(-90 ${x0+hw/2} ${y0+hd/2})">${esc(t("house"))}</text>
  <rect x="${rx}" y="${ry-.9}" width="4.5" height="1.8" fill="#C8A46A" fill-opacity=".9"/><text x="${rx+2.25}" y="${ry-1.6}" font-size="1.3" text-anchor="middle" fill="#E6D3A8" font-family="JetBrains Mono, monospace">${esc(t("car"))}</text>`;
  const [gx,gy]=v.real;q$("#gReal").innerHTML=`<text x="${gx}" y="${gy}" font-size="${v.Wm>200?10:5}" fill="#E6D3A8" font-family="JetBrains Mono, monospace" text-anchor="middle" style="paint-order:stroke;stroke:#07090C;stroke-width:1.2">${esc(t("real"))}</text>`}
 
 /* ================= scroll film =================
    Image frames drawn on a canvas and tied to the scroll position (video seeking stutters on phones).
    Frames load coarse to fine; the nearest loaded one is shown, so it works from the first moment. */
-const FILM=.62,P0=.36,film={to:0,at:0,fade:0,raf:0,set:null,imgs:[],ok:[],last:-1,cap:-1,gen:0};
+const FILM=.656,P0=.36,film={to:0,at:0,fade:0,raf:0,set:null,imgs:[],ok:[],last:-1,cap:-1,gen:0};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
-const SETS={d:{n:232,w:1280,h:720},m:{n:155,w:440,h:720}},STILLS=[0,.21,.36,.58,.82,1];
+const SETS={d:{n:272,w:1280,h:720},m:{n:181,w:440,h:720}},STILLS=[0,.2,.45,.64,.845,1];
 const fcv=$("fcv"),fctx=fcv.getContext("2d");
 const HOLD=.93; /* the film itself ends here; the rest dissolves into the plan */
 function filmSetup(){const k=innerWidth/innerHeight<.9?"m":"d",S=SETS[k],dpr=Math.min(devicePixelRatio||1,2);
@@ -589,21 +616,20 @@ function filmSetup(){const k=innerWidth/innerHeight<.9?"m":"d",S=SETS[k],dpr=Mat
  if(fcv.width!==w||fcv.height!==h){fcv.width=w;fcv.height=h;fctx.imageSmoothingQuality="high";film.last=-1}
  if(film.set===k)return;film.set=k;film.imgs=[];film.ok=[];film.last=-1;const gen=++film.gen,q=[],seen=new Set(),add=i=>{if(!seen.has(i)){seen.add(i);q.push(i)}};
  if(calm)STILLS.forEach(f=>add(Math.round(f*(S.n-1))));else{for(const step of[16,8,4,2,1])for(let i=0;i<S.n;i+=step)add(i);add(S.n-1)}
- let done=0;const first=Math.min(q.length,Math.ceil(S.n/8));
  const next=()=>{if(gen!==film.gen)return;const i=q.shift();if(i==null)return;const im=new Image();im.decoding="async";
-  const fin=good=>{if(gen!==film.gen)return;if(good){film.imgs[i]=im;film.ok[i]=1;filmDraw()}if(++done===first)needMap();next()};
-  const src=`film/${k}/${String(i).padStart(3,"0")}.webp`;let tries=0;
+  const fin=good=>{if(gen!==film.gen)return;if(good){film.imgs[i]=im;film.ok[i]=1;filmDraw()}next()};
+  const src=`film/v2/${k}/${String(i).padStart(3,"0")}.webp`;let tries=0;
   im.onload=()=>fin(true);im.onerror=()=>{if(++tries<3)setTimeout(()=>{if(gen===film.gen)im.src=src+"?r="+tries},600*tries);else fin(false)};im.src=src};
  for(let j=0;j<6;j++)next()}
 function filmDraw(){const S=SETS[film.set],want=Math.round(clamp(film.at/HOLD)*(S.n-1));let i=-1;
  for(let d=0;d<S.n;d++){if(film.ok[want-d]){i=want-d;break}if(film.ok[want+d]){i=want+d;break}}
  if(i<0||i===film.last)return;film.last=i;const W=fcv.width,H=fcv.height,z=Math.max(W/S.w,H/S.h),w=S.w*z,h=S.h*z;fctx.drawImage(film.imgs[i],(W-w)/2,(H-h)/2,w,h)}
 function filmCaps(){const v=TOWNS[0],n=narrItems(v),A=v.A,osr=A.open.osr||0,name=Lname(v);
- return[[.15,.27,name,n[2][0],`${n[1][0]}. ${st.lang==="ta"?v.regTa:v.regEn}`],[.31,.45,name,n[4][0],n[4][1]],[.5,.68,name,t("fOpenH").replace("{a}",osr.toLocaleString("en-IN")),n[5][1]],[.73,.85,t("visC"),t("fGateH"),t("visCap")],[.89,.985,name,n[6][0],t("fPlotsP")]]}
+ return[[.14,.26,name,n[2][0],`${n[1][0]}. ${st.lang==="ta"?v.regTa:v.regEn}`],[.31,.47,name,n[4][0],n[4][1]],[.56,.72,name,t("fOpenH").replace("{a}",osr.toLocaleString("en-IN")),n[5][1]],[.755,.845,t("visC"),t("fGateH"),t("visCap")],[.89,.985,name,n[6][0],t("fPlotsP")]]}
 /* returns true while the film fully covers the plan, so the plan is not redrawn for nothing */
 function filmFrame(){const a=film.at,fade=sm(HOLD,1,a);film.fade=fade;filmDraw();
  $("film").style.opacity=1-fade;$("film").style.visibility=fade<1?"visible":"hidden";$("fnote").style.opacity=1-fade;
- $("hero").style.opacity=1-sm(.05,.13,a);$("hero").style.pointerEvents=a<.08?"auto":"none";$("hero").style.visibility=a<.13?"visible":"hidden";$("ticker").style.opacity=1-sm(.03,.1,a);
+ $("hero").style.opacity=1-sm(.045,.115,a);$("hero").style.pointerEvents=a<.08?"auto":"none";$("hero").style.visibility=a<.115?"visible":"hidden";$("ticker").style.opacity=1-sm(.03,.1,a);
  $("cue").style.opacity=1-sm(.9,.97,a);$("cue").style.pointerEvents=a<.93?"auto":"none";$("cue").style.visibility=a<.97?"visible":"hidden";
  const C=filmCaps(),i=C.findIndex(c=>a>=c[0]&&a<=c[1]),el=$("fcap"),key=i<0?-1:i+st.lang;
  if(i>=0&&film.cap!==key)el.innerHTML=`<p class="cap">${esc(C[i][2])}</p><h2>${esc(C[i][3])}</h2><p>${esc(C[i][4])}</p>`;film.cap=key;
@@ -617,7 +643,7 @@ function filmKick(){if(film.raf)return;let t0=performance.now();const step=now=>
 
 /* scroll */
 function onScroll(){const s=$("story"),r=s.getBoundingClientRect(),tot=s.offsetHeight-innerHeight;const raw=clamp(-r.top/tot);
- film.to=clamp(raw/FILM);st.p=raw<FILM?P0:lerp(P0,1,(raw-FILM)/(1-FILM));if(raw>FILM*.5)needMap();filmKick();frame();reveal()}
+ film.to=clamp(raw/FILM);st.p=raw<FILM?P0:lerp(P0,1,(raw-FILM)/(1-FILM));filmKick();frame();reveal()}
 addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
 addEventListener("resize",()=>{vw=innerWidth;vh=innerHeight;filmSetup();onScroll()});
 const toEnd=()=>{const s=$("story");scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight),behavior:"smooth"})};
@@ -628,7 +654,7 @@ function setBtns(){$("vPlan").setAttribute("aria-pressed",st.view==="plan"&&!st.
 function viewChange(fn){const before=curCam;fn();setBtns();frame();if(st.p>=.97){const to=curCam;setView(before);animCam(to)}}
 $("vPlan").onclick=()=>viewChange(()=>{st.view="plan";st.scale=false;ghosts(false)});
 $("vModel").onclick=()=>viewChange(()=>{st.view="model";st.scale=false;st.zoom=1;st.pan=[0,0];ghosts(false)});
-$("vScale").onclick=()=>viewChange(()=>{st.scale=!st.scale;st.view="plan";st.zoom=1;st.pan=[0,0];closePlot();ghosts(st.scale)});
+$("vScale").onclick=()=>viewChange(()=>{needMap();st.scale=!st.scale;st.view="plan";st.zoom=1;st.pan=[0,0];closePlot();ghosts(st.scale)});
 function switchTown(i,fly){if(i===st.town&&!fly)return;closePlot();const pl=$("plane");pl.style.opacity=0;
  setTimeout(()=>{st.town=i;st.zoom=1;st.pan=[0,0];st.scale=false;setBtns();renderStage();renderSections();frame();
   if(st.p>=.97){const to=curCam;setView({w:to.w*4,cx:to.cx,cy:to.cy});animCam(to,1100)}pl.style.opacity=1},380)}
