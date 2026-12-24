@@ -347,7 +347,7 @@
   function plotLine(p) { return 'Plot ' + p.n + ', Aandal Nagar, Nilakottai: ' + p.c.toFixed(2) + ' cents (' + fmt(p.sf) + ' sq ft), ' + FACE[p.f].toLowerCase() + ' facing on the ' + roadText(p) + '.'; }
   function pageLink(n) {
     var h = location.hostname || '';
-    if (location.protocol !== 'https:' || /claude|anthropic|usercontent|localhost/.test(h)) return '';
+    if (location.protocol !== 'https:' || h !== 'promoter.theacapital.in') return '';
     return ' ' + location.origin + location.pathname + '#plot-' + n;
   }
   function renderDetail() {
